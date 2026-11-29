@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OKF Independent Evaluation — 2026-11-29</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:2em auto;padding:0 1.2em;color:#1a1a1a;line-height:1.5}
+h1{font-size:1.6em}h2{font-size:1.25em;border-top:1px solid #ccc;padding-top:.7em;margin-top:1.4em}h3{font-size:1.05em}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.92em}
+th,td{border:1px solid #bbb;padding:.35em .5em;text-align:left;vertical-align:top}
+th{background:#f0f0f0}
+.pass{color:#0a6b0a;font-weight:700}.fail{color:#a00;font-weight:700}.unsup{color:#8a6d00;font-weight:700}.blocked{color:#a00;font-weight:700}
+code{background:#f4f4f4;padding:.05em .3em;border-radius:3px;font-size:.92em}
+.small{font-size:.85em;color:#555}
+.verdict{border:1px solid #999;border-radius:6px;padding:.7em 1em;margin:.6em 0;background:#fafafa}
+</style>
+</head>
+<body>
+<h1>OKF Independent Evaluation — 2026-11-29</h1>
+<p class="small">Evaluator: Muse Spark subagent (coordinator; the same model ran all step-5 arms). Normative reference: official OKF v0.3 specification, pinned snapshot commit <code>527e81a</code>. Brief: <code>files/OKF-evaluation-brief-2026-11-28.md</code>. Machine-readable results: <code>files/OKF-evaluation-results-2026-11-29.json</code>. Working notes and raw evidence: <code>hidden_files/eval-2026-11-29/</code>. No evaluated repo was modified; all caches, bundles, fixtures and evidence are in scratch. Earlier performance figures and bug reports were treated as hypotheses and re-verified.</p>
+
+<h2>Headline verdicts</h2>
+<div class="verdict"><b>fibo-okf-bundle</b> — The 4-concept 0.3 slice matches the independently built RDF gold on every checked field <b>except one</b>: <code>x-fibo-imports</code> lists 11 entries where gold has 10 direct imports — the converter includes the module's own IRI (<code>…/FormalOrganizations/</code>) as an import of itself. All definitions, bodies, resources, superclasses and restrictions match. Rebuilds are byte-identical for concept/index/log content. The 0.2 full bundle's producer manifest over-counts classes by 2 (2,998 claimed vs 2,996 on disk).</div>
+<div class="verdict"><b>OKF-Runtime</b> — Spec-conformant on v0.3 in 40/41 regression checks and 15/21 scenario checks (the 2 scenario FAILs share the one converter root cause; the 4 UNSUPPORTED are missing features, not errors). <b>Two genuine deviations:</b> (1) <b>over-strict conformance on legacy (0.2) bundles</b> — one typeless non-concept file makes the whole 16K bundle non-conformant, contradicting spec §3.2/§11.1; (2) outside-root link targets are reported <code>external=false</code> instead of <code>external=true</code> (spec §6), though they are flagged as broken links and never read. <b>Agent usefulness:</b> with the skill, agents answered all 18/18 questions (3 repeats) in mean 24 s vs 42 s without the skill, with 8 vs 14 tool calls. Plain tools were fastest on the 4-concept bundle (16 s) — the runtime's value is at scale. <b>Context cost:</b> skill file ~9,500 chars (~2,400 tokens, character-based estimate); CLI JSON is verbose (full-bundle <code>catalog --short</code> ≈ 5.0 MB, <code>query class</code> ≈ 7.7 MB); at 16K concepts every invocation costs ~13 s even warm, ~1 GB peak RSS.</div>
+<div class="verdict"><b>fibo-okf-converter</b> — 7/7 unit tests pass; the Organizations slice is a faithful projection of the pinned RDF except the self-import. The OWL consistency gate rejects 4/15 FND modules (and others across domains) on missing labels/definitions and one malformed restriction — deliberate strictness that <b>blocks full-corpus 0.3 conversion</b>. Single-module CLI is simple and repeatable; no all-modules driver exists. The compiler is <b>domain-agnostic, not FND-only</b> (BE/FunctionalEntities converted fine) — the earlier “FND-only” claim is wrong.</div>
+
+<h2>Pinned inputs</h2>
+<table>
+<tr><th>Input</th><th>Value</th></tr>
+<tr><td>fibo-okf-bundle (main)</td><td><code>6ff74bcd78a479d1ea25cedd5792ba8d58790ab9</code>; submodule <code>skills/okf-runtime</code> @ <code>3988729</code> (codex/okf-v0.3-consumer, includes merged PR #8)</td></tr>
+<tr><td>OKF-Runtime (codex/okf-v0.3-consumer)</td><td><code>398872940dbdde01383fae98d399b598c1fd4f96</code>; PR #8 merged (merge commit <code>3988729</code>)</td></tr>
+<tr><td>fibo-okf-converter (main)</td><td><code>849f940c78437f2c2e715b71635b27ed975817d8</code>; compiler 0.2.0 (OKF 0.3)</td></tr>
+<tr><td>OKF spec snapshot</td><td><code>527e81a</code> (read-only, <code>hidden_files/okf-upstream</code>)</td></tr>
+<tr><td>FIBO source</td><td>tag <code>master_2026Q3</code>, commit <code>2d73435a4419b66b7c9f44cb9763e35fe8ac7890</code></td></tr>
+<tr><td>Full bundle (0.2)</td><td>spomytkin/fibo-okf @ <code>4e7e4ac669cb7ea673bf26ce0738abeff34d0756</code>, <code>bundles/fibo-20260701-all-okf-0.2</code>, 87 MB, 16,811 .md files, <b>16,467 verified typed concepts</b> (manifest claims 16,469 / 2,998 classes). OKF 0.2 — used only for scale/capability replication; 0.2 results are not presented as 0.3 results.</td></tr>
+<tr><td>Environment</td><td>Python 3.12.3, git 2.43.0, Linux 7.0.0-44-generic, rdflib 7.6.0, PyYAML 6.0.4, okf-schema 0.19.0</td></tr>
+</table>
+
+<h2>Step 2 — Baseline</h2>
+<p>Runtime tests <b>60/60 OK</b> (7.53 s); converter tests <b>7/7 OK</b>; producer validator on the 4-concept bundle: 6 files, 0/0/0, conformant. All 14 CLI commands exercised with absolute bundle root + external cache (discover, bundle-info, catalog, query, show, links, backlinks, graph, compose, trust, lint-links, verify-sources, conformance, computations). No <code>search</code>/<code>stats</code>/token-budget commands exist.</p>
+<p><b>Findings.</b> (1) <code>compose</code> writes into <code>&lt;root&gt;/.cache/compositions/</code> inside the bundle checkout, ignoring <code>--cache-dir</code> — reproduced independently by two step-5 arm-C runs, which had to clean it up. (2) <code>graph</code> edges are body links only (<code>via: body</code>), not typed frontmatter relations — spec-correct per §6.4; <code>show</code>/<code>catalog</code> do expose the <code>x-fibo-*</code> keys. (3) <code>verify-sources</code> on the 4-concept bundle checked 0 sources (vacuous: sources are external IRIs). (4) Committed <code>validation.json</code> records runtime @ 2763263 vs submodule pin 3988729, but the merge tree of 3988729 equals 2763263's tree — content identical, SHA label stale only. (5) okf-schema gives 4 W7 warnings (block-style lists) while <code>validate.py</code> says 0/0/0.</p>
+<p><b>Rebuild twice</b> (<code>--generated-at 2026-11-29T05:00:00Z</code>): all concept files + index.md + log.md byte-identical between the two rebuilds; only provenance.json (bundle name from out-dir basename) and validation.json (bundle name + random <code>/tmp/okf-cache-*</code> paths) differ. With the same basename, only validation.json's random temp cache paths differ. Vs the committed bundle, concept files differ only in generated/verified timestamps — semantic content identical.</p>
+
+<h2>Step 3 — Scenarios S1–S10 (4-concept 0.3 slice)</h2>
+<p>Gold answers built independently from pinned RDF with rdflib/SPARQL (172 triples; <code>gold/gold.json</code>, coordinator only). Counts: <span class="pass">15 PASS</span> / <span class="fail">2 FAIL</span> / <span class="unsup">4 UNSUPPORTED</span>.</p>
+<table>
+<tr><th>Check</th><th>Verdict</th><th>Expected vs observed</th><th>Attribution</th></tr>
+<tr><td>S1 definition + superclass</td><td class="pass">PASS</td><td>Definition exact; superclass OrganizationMember</td><td>converter+runtime</td></tr>
+<tr><td>S2a query by Employee IRI</td><td class="pass">PASS</td><td>→ employee</td><td>runtime</td></tr>
+<tr><td>S2b query by external IRI</td><td class="pass">PASS</td><td>→ []</td><td>runtime</td></tr>
+<tr><td>S3a graph subclass chain</td><td class="unsup">UNSUPPORTED</td><td>Re-scored: per spec §6.4 graph edges are links + path fields only; expecting a subclass chain in graph output was the harness's error. The chain is recoverable via show (S3b). Runtime is spec-correct.</td><td>harness</td></tr>
+<tr><td>S3b show subclass + boundary</td><td class="pass">PASS</td><td>x-fibo-subclass-of + external boundary</td><td>runtime</td></tr>
+<tr><td>S4a backlinks employee</td><td class="pass">PASS</td><td>→ employer, employment</td><td>runtime</td></tr>
+<tr><td>S4b query x-fibo-subclass-of=employee</td><td class="pass">PASS</td><td>→ [] (works via the converter's field, not a dedicated runtime subclass feature)</td><td>converter</td></tr>
+<tr><td>S5a imports list</td><td class="fail">FAIL</td><td>x-fibo-imports lists 11 incl. the module IRI itself; gold direct imports = 10</td><td>converter</td></tr>
+<tr><td>S5b imports closure</td><td class="unsup">UNSUPPORTED</td><td>No command computes an owl:imports closure; beyond 1 hop is BLOCKED (imported ontologies not in slice)</td><td>runtime</td></tr>
+<tr><td>S6 compose employee d2</td><td class="pass">PASS</td><td>Files employee/employer/employment; both restrictions in composed context</td><td>runtime</td></tr>
+<tr><td>S7 catalog / query type</td><td class="pass">PASS</td><td>4 concepts, 4 × Ontology Class</td><td>runtime</td></tr>
+<tr><td>S8a lint-links</td><td class="pass">PASS</td><td>[]</td><td>runtime</td></tr>
+<tr><td>S8b coverage</td><td class="pass">PASS</td><td>4/6 classes projected, 9/9 local restrictions in frontmatter; 8 module ObjectProperties as concepts: 0 by design</td><td>converter</td></tr>
+<tr><td>S9a trust</td><td class="pass">PASS</td><td>4 machine-confirmed, 0 stale</td><td>runtime</td></tr>
+<tr><td>S9b verify-sources</td><td class="unsup">UNSUPPORTED</td><td>checked=0, vacuous (sources are external IRIs)</td><td>corpus</td></tr>
+<tr><td>S9c source hashes</td><td class="pass">PASS</td><td>File sha256s match provenance.json</td><td>converter</td></tr>
+<tr><td>S10a show nonexistent</td><td class="pass">PASS</td><td>rc 2, “Unknown concept”</td><td>runtime</td></tr>
+<tr><td>S10b query tags=fibo</td><td class="pass">PASS</td><td>4 matches</td><td>runtime</td></tr>
+<tr><td>S10c case-sensitive id</td><td class="pass">PASS</td><td>“Employee” → rc 2</td><td>runtime</td></tr>
+<tr><td>S10d fuzzy/prefix lookup</td><td class="unsup">UNSUPPORTED</td><td>No fuzzy/prefix lookup</td><td>runtime</td></tr>
+<tr><td>CONV-coverage</td><td class="fail">FAIL</td><td>Same self-import issue as S5a; all other fields match gold</td><td>converter</td></tr>
+</table>
+
+<h3>Step 3 — Full-bundle (0.2) scale replication</h3>
+<p><b>Counts reconciled.</b> Runtime catalog: 16,468 records (includes 1 record with type <code>None</code> for a typeless <code>Index.md</code> file). Precise YAML census: 16,467 typed concepts (11,964 Individual, 2,996 Class, 1,211 Property, 296 Definition) + 343 files with no frontmatter (342 lowercase <code>index.md</code> + 1 capital-I <code>Index.md</code>) + 1 reserved root <code>index.md</code>. Producer manifest claims 16,469 projected / 2,998 classes — it over-counts classes by 2 vs the files on disk. Sergey's ~16K is correct; the earlier ~7,020 “full-FIBO scale” figure was a subset replication excluding the 11,964 reference-data individuals.</p>
+<table>
+<tr><th>Command (16,467 concepts)</th><th>Cold (s)</th><th>Warm, same cache (s)</th></tr>
+<tr><td>discover</td><td>17.83</td><td>—</td></tr>
+<tr><td>bundle-info</td><td>36.08</td><td>12.70 / 15.39 (two runs)</td></tr>
+<tr><td>catalog --short (≈5.0 MB)</td><td>21.89</td><td>13.65</td></tr>
+<tr><td>query type=Ontology Class (≈7.7 MB)</td><td>12.66</td><td>—</td></tr>
+<tr><td>trust</td><td>12.97</td><td>13.29</td></tr>
+<tr><td>conformance</td><td>13.11</td><td>15.62</td></tr>
+<tr><td>lint-links</td><td>13.44</td><td>—</td></tr>
+<tr><td>verify-sources</td><td>14.11</td><td>—</td></tr>
+<tr><td>computations</td><td>12.62</td><td>—</td></tr>
+</table>
+<p><b>Findings.</b> <b>(F1, high)</b> The runtime declares the whole 16K bundle non-conformant over a single file — <code>concepts/fibo/FND/Arrangements/IdentifiersAndIndices/Index.md</code>, a directory index with no frontmatter (capital-I “Index.md”, so not the reserved lowercase <code>index.md</code>). Per spec §3.2 rule 2 such a file “does not affect conformance”, and the §12.1 fallback list has no type-required rule; the runtime applies a v0.2-era rule to legacy bundles. Under the normative v0.3 spec the bundle is conformant. The same file is wrongly catalogued as a record with type <code>None</code>. <b>(F2)</b> Per-invocation latency at 16K concepts is ~13 s even warm — the cache saves little; peak child RSS ~984 MB. <b>(F3)</b> verify-sources: checked 16,707, 0 mismatched, 0 missing — the 0.2 bundle's sources resolve to local files and all check out. <b>(F4)</b> lint-links: 589 items — 586 orphans (info), 2 parse errors (the same Index.md file), 1 genuine broken link (Underwriting → a missing syndicateMember.md). Broken links are correctly warnings, not conformance errors. <b>(F5)</b> trust: all 16,468 unverified, 0 stale; computations [].</p>
+
+<h2>Step 4 — v0.3 regression checks</h2>
+<p>41 checks, <span class="pass">40 PASS</span> / <span class="fail">1 FAIL</span>. Fixtures: <code>fixtures/</code> (reg-v03, reg-v02, reg-v03-legacy, reg-comp, reg-cache; 45 files + 1 escaping symlink). Covered: reserved files never concepts; typeless/dotfile/escaping-symlink handling; link resolution (scheme, root-relative, file-relative, case-sensitive, percent-encoding, fragments, angle-brackets, reference-style); legacy v0.2 root fallback vs v0.3 no-fallback; trust tiers (current-events-only, missing by/at ignored, only <code>human:</code> → human-reviewed); staleness (absent status = stable, unknown status ≠ stable, unparseable stale_after never fresh); query filters incl. nested; verify-sources (checksum key <code>x-sha256</code>, scope descriptors skipped); computations attested / not attested / not attestable with <code>{ok, reason}</code> verdicts; conformance rules; cache behaviour (cold/warm identical, edits/adds/deletes reflected, root-aware isolation across A→B→C→A).</p>
+<p><b>The one FAIL — R2a (links).</b> An outside-root target (<code>../../outside.md</code>) is reported <code>external=false</code> instead of <code>external=true</code> (spec §6). lint-links does flag it as a broken-link warning and the file is never read, so the safety property holds; only the classification is wrong.</p>
+<p class="small">Note: the first regression run showed cross-root cache contamination that could not be reproduced in three targeted replays (R7d, R7e, exact-sequence replay all PASS) — recorded as a transient, unreproduced anomaly, not a confirmed defect. R1e confirms conformance correctly fails on frontmatter in log.md; R6b confirms all three attestation display states.</p>
+
+<h2>Step 5 — Agent comparison</h2>
+<p>Arms: A = runtime + skill; B = plain file reads / terminal / ad-hoc Python; C = runtime CLI, no skill instructions. Identical 6 tasks (T1–T6) on the 4-concept 0.3 bundle, fresh subagent sessions, 3 repeats per arm, randomized spawn order, cold caches (each run its own bundle copy + cache dir). Gold answers held by the coordinator only. Token figures are character-based estimates (chars ÷ 4), explicitly labeled as estimates; no exact token telemetry is available.</p>
+<table>
+<tr><th>Run</th><th>Arm</th><th>Correct</th><th>Elapsed</th><th>Tool calls</th><th>Chars read</th><th>Notes</th></tr>
+<tr><td>A1</td><td>A</td><td>6/6</td><td>24 s</td><td>6</td><td>~12,700 (+ ~35,000 CLI output)</td><td></td></tr>
+<tr><td>A2</td><td>A</td><td>6/6</td><td>26 s</td><td>12</td><td>~14,700</td><td><code>query --short</code> flag error</td></tr>
+<tr><td>A3</td><td>A</td><td>6/6</td><td>23 s</td><td>6</td><td>~28,000 (skill ~9,500 + files + composed copies)</td><td></td></tr>
+<tr><td>B1</td><td>B</td><td>6/6</td><td>16 s</td><td>9</td><td>~13,801</td><td></td></tr>
+<tr><td>B2</td><td>B</td><td>6/6</td><td>15 s</td><td>10</td><td>~13,801</td><td></td></tr>
+<tr><td>B3</td><td>B</td><td>6/6</td><td>18 s</td><td>10</td><td>~13,801</td><td></td></tr>
+<tr><td>C1</td><td>C</td><td>6/6</td><td>44 s</td><td>13</td><td>~20,200</td><td>compose wrote into the bundle (.cache); cleaned up</td></tr>
+<tr><td>C2</td><td>C</td><td>6/6</td><td>45 s</td><td>17</td><td>~22,886</td><td><code>query tag=</code> (singular) returns []; <code>tags=</code> works</td></tr>
+<tr><td>C3</td><td>C</td><td>6/6</td><td>37 s</td><td>12</td><td>~12,653</td><td>compose wrote into the bundle (.cache); cleaned up; <code>tag=</code> dead end</td></tr>
+</table>
+<p><b>Arm means:</b> A — 18/18 correct, 24.3 s, 8.0 calls; B — 18/18, 16.3 s, 9.7 calls; C — 18/18, 42.0 s, 14.0 calls. No run made an unsupported claim (0 in all 9).</p>
+<p><b>Interpretation.</b> Correctness did not differ between arms on this 4-concept bundle (54/54 answers correct) — the bundle is 14 KB of text, so plain grep/read is trivially sufficient; this comparison measures cost/effort, not accuracy, at this scale. Arm C was slowest: without skill guidance the agent explored the CLI (--help, flag errors, the singular <code>tag=</code> dead end) and twice tripped the compose-into-bundle default. Arm A was ~42% faster than C with ~43% fewer tool calls — the skill's value here is navigation/discovery, not answer quality. Arm B was fastest overall because the data is tiny. The arms' relative value at full (16K-concept) scale was <b>not</b> measured — a plain-tools agent would have to aggregate 16K files by hand, while the runtime answers catalog/query in ~13 s. Repeating T5-style aggregation on the full bundle is the obvious follow-up.</p>
+
+<h2>Full-FIBO 0.3 conversion attempt</h2>
+<p>Compiler fibo-okf-compiler 0.2.0, one module per invocation. <b>19 modules attempted, 12 pass, 7 fail.</b> FND: 11/15 pass; failing are Accounting, AgentsAndPeople, Places, TransactionsExt — all on the OWL consistency check (classes with no rdfs:label and/or no skos:definition or rdfs:comment; Places also has a restriction without owl:onProperty). The 11 passing FND modules emitted 78 concepts (100 md files incl. index/log); the Law bundle validates conformant (0/0/0, 27 concepts). <b>BE/FunctionalEntities converted (11 concepts) — the compiler is domain-agnostic, not FND-only.</b> BE/Corporations, BE/GovernmentEntities and BP/SecuritiesIssuance fail on the same consistency gate. <b>Verdict: a full-FIBO 0.3 bundle is not producible with the current converter as-is</b> — the gate blocks 4/15 FND modules (plus others across domains), there is no all-modules driver (single-module only), and per-module output covers only classes defined in each module's own files (vs owl2okf's whole-ontology 16,467-concept 0.2 bundle). Unblocking needs a decision on the gate (skip/relax vs fix upstream FIBO annotations) plus an all-modules driver. Per-module results: <code>hidden_files/eval-2026-11-29/runs/full03/conversion-results.json</code>.</p>
+
+<h2>Counts</h2>
+<p>Scenarios 15 PASS / 2 FAIL / 4 UNSUPPORTED; regressions 40 PASS / 1 FAIL; comparison 54/54 answers correct. Overall (excluding comparison): 62 checks — <b>55 PASS, 3 FAIL (2 share one root cause), 4 UNSUPPORTED</b>.</p>
+
+<h2>BLOCKED</h2>
+<ul>
+<li><b>Transitive owl:imports closure (S5b).</b> No runtime command computes an imports closure and the imported ontologies are not in the slice; beyond 1 hop is BLOCKED, not merely unsupported.</li>
+<li><b>Full-FIBO 0.3 bundle.</b> See conversion attempt above. Not marked blocked for lack of corpus — the 0.2 full bundle (16,467 concepts) was located, inventoried and used for scale replication.</li>
+</ul>
+
+<h2>Limitations</h2>
+<ul>
+<li>Step-5 comparison used the 4-concept bundle; at that scale plain tools are trivially sufficient, so the comparison measures cost/effort, not accuracy. Full-scale agent comparison was not run.</li>
+<li>Token figures are character-based estimates (chars ÷ 4); no exact token telemetry is available from the subagent runs.</li>
+<li>The first regression run showed cross-root cache contamination that could not be reproduced in three targeted replays; recorded as a transient, unreproduced anomaly.</li>
+<li>Full-bundle results are from the OKF 0.2 bundle (owl2okf 0.1.0); they are scale/capability replication only and are not presented as 0.3 results.</li>
+<li>Gold answers cover the Organizations slice only; the full-bundle census is a file-level YAML census, not a per-concept SPARQL gold.</li>
+<li>Evaluation ran on one machine (1.5 shared CPUs, 6 GB RAM); the ~13 s per-invocation latency at 16K concepts is machine-dependent.</li>
+</ul>
+
+<h2>Evidence paths</h2>
+<p class="small">Scenarios: <code>hidden_files/eval-2026-11-29/evidence/scenarios.json</code> + <code>evidence/cmd-*.json</code> · Regressions: <code>evidence/regress.json</code> · Full-bundle timings/outputs: <code>evidence/full-timings.txt</code>, <code>evidence/full/</code> · Conversion attempt: <code>runs/full03/conversion-results.json</code> · Gold answers: <code>gold/gold.json</code> (coordinator only) · Comparison runs: <code>runs/cmp/{A,B,C}{1,2,3}/</code> · Rebuilds: <code>rebuild/{a,b,p1,p2}</code></p>
+</body>
+</html>

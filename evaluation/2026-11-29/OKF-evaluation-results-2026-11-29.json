@@ -1,0 +1,884 @@
+{
+ "evaluation": {
+  "title": "Independent OKF evaluation (brief 2026-11-28)",
+  "date": "2026-11-29",
+  "coordinator": "Muse Spark subagent (same model used for all step-5 arms)",
+  "normative_reference": "official OKF v0.3 specification, pinned snapshot commit 527e81a (hidden_files/okf-upstream, read-only)",
+  "environment": {
+   "python": "3.12.3",
+   "git": "2.43.0",
+   "os": "Linux htch-runtime 7.0.0-44-generic",
+   "rdflib": "7.6.0",
+   "PyYAML": "6.0.4",
+   "okf-schema": "0.19.0"
+  },
+  "scratch": "hidden_files/eval-2026-11-29/",
+  "note": "Earlier performance figures and bug reports were treated as hypotheses and re-verified. No evaluated repo was modified; all caches, bundles, fixtures and evidence are in scratch."
+ },
+ "pinned_inputs": {
+  "fibo_okf_bundle_repo": {
+   "url": "https://github.com/spomytkin/fibo-okf-bundle",
+   "branch": "main",
+   "head_sha": "6ff74bcd78a479d1ea25cedd5792ba8d58790ab9",
+   "submodule_skills_okf_runtime": "3988729 (codex/okf-v0.3-consumer, includes merged PR #8)"
+  },
+  "okf_runtime_repo": {
+   "url": "https://github.com/spomytkin/OKF-Runtime",
+   "branch": "codex/okf-v0.3-consumer",
+   "head_sha": "398872940dbdde01383fae98d399b598c1fd4f96",
+   "pr8_merged": true,
+   "pr8_merge_commit": "3988729"
+  },
+  "fibo_okf_converter_repo": {
+   "url": "https://github.com/spomytkin/fibo-okf-converter",
+   "branch": "main",
+   "head_sha": "849f940c78437f2c2e715b71635b27ed975817d8",
+   "compiler_version": "fibo-okf-compiler 0.2.0 (OKF 0.3)"
+  },
+  "okf_spec_snapshot": "527e81a",
+  "fibo_source": {
+   "worktree": "hidden_files/fibo-2026q3",
+   "tag": "master_2026Q3",
+   "commit": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
+  },
+  "full_bundle_0_2": {
+   "repo": "spomytkin/fibo-okf",
+   "branch": "master",
+   "head_sha": "4e7e4ac669cb7ea673bf26ce0738abeff34d0756",
+   "path": "bundles/fibo-20260701-all-okf-0.2",
+   "size_mb": 87,
+   "md_files": 16811,
+   "verified_typed_concepts": 16467,
+   "manifest_claim": {
+    "entities_projected": 16469,
+    "classes": 2998
+   },
+   "producer_manifest": "references/fibo-okf/bundle.json (entities_projected 16469, triples 133646, compiler owl2okf 0.1.0, profile fibo 0.1.0, source fibo_version 20260701, git_revision 0ad71d2a36bdf62bcb63494e84c9d368e55a7282)",
+   "note": "OKF 0.2 bundle; used ONLY for scale/capability replication with the version difference recorded. 0.2 results are NOT presented as 0.3 results."
+  }
+ },
+ "step2_baseline": {
+  "runtime_tests": "60/60 OK (7.53 s)",
+  "converter_tests": "7/7 OK",
+  "producer_validator_4concept": "6 files, 0 errors / 0 warnings / 0 info, conformant",
+  "cli_commands_exercised": [
+   "discover",
+   "bundle-info",
+   "catalog",
+   "query",
+   "show",
+   "links",
+   "backlinks",
+   "graph",
+   "compose",
+   "trust",
+   "lint-links",
+   "verify-sources",
+   "conformance",
+   "computations"
+  ],
+  "commands_not_present": [
+   "search",
+   "stats",
+   "token-budget (no such commands exist)"
+  ],
+  "findings": [
+   {
+    "id": "B1",
+    "severity": "medium",
+    "component": "runtime",
+    "text": "compose writes into <root>/.cache/compositions/ inside the bundle checkout, ignoring --cache-dir (external cache got only metadata/links/reverse_links/manifest). The bundle repo has no .gitignore, so the output showed as untracked. Reproduced independently by two step-5 arm-C runs, which had to clean it up."
+   },
+   {
+    "id": "B2",
+    "severity": "info",
+    "component": "runtime",
+    "text": "graph edges are body links only (via: body), NOT the typed frontmatter relations (x-fibo-subclass-of etc.). show/catalog DO expose the x-fibo-* extension keys. Per spec S6.4 this is correct."
+   },
+   {
+    "id": "B3",
+    "severity": "info",
+    "component": "runtime",
+    "text": "verify-sources on the 4-concept bundle checked 0 sources (vacuous: sources are external IRIs)."
+   },
+   {
+    "id": "B4",
+    "severity": "info",
+    "component": "converter/runtime",
+    "text": "Committed validation.json records runtime @ 2763263 while the submodule pin is 3988729; the merge tree of 3988729 equals 2763263's tree (228317ccf32180b10de9caf7da05cb2685286dab, verified via API) - content identical, SHA label stale only."
+   },
+   {
+    "id": "B5",
+    "severity": "info",
+    "component": "validator",
+    "text": "okf-schema gives 4 W7 warnings (block-style lists) while validate.py says 0/0/0 - okf-schema is stylistically stricter."
+   }
+  ],
+  "rebuild_twice": {
+   "method": "build_bundle.py with --generated-at 2026-11-29T05:00:00Z into two fresh dirs",
+   "result": "All concept files + index.md + log.md byte-identical between the two rebuilds; only provenance.json (bundle_name from out-dir basename) and validation.json (bundle name + random /tmp/okf-cache-* paths) differ. With the same basename, ONLY validation.json's random temp cache paths differ. Vs the committed bundle, concept files differ only in generated.at/verified[].at timestamps - semantic content identical."
+  }
+ },
+ "step3_scenarios_0_3_slice": {
+  "bundle": "4-concept 0.3 bundle (employee/employer/employment/group), gold answers built independently from pinned RDF with rdflib/SPARQL (gold/gold.json, 172 triples)",
+  "counts": {
+   "FAIL": 2,
+   "PASS": 15,
+   "UNSUPPORTED": 4
+  },
+  "checks": [
+   {
+    "id": "CONV-coverage",
+    "verdict": "FAIL",
+    "detail": "all 4 concepts: definition/body/resource/subclass/restrictions match gold; employee: x-fibo-imports has 11 entries, gold direct imports = 10 (extra: ['https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/']); employer: x-fibo-imports has 11 entries, gold direct imports = 10 (extra: ['https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/']); employment: x-fibo-imports has 11 entries, gold direct imports = 10 (extra: ['https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/']); group: x-fibo-imports has 11 entries, gold direct imports = 10 (extra: ['https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/'])",
+    "attribution": "converter"
+   },
+   {
+    "id": "S1",
+    "verdict": "PASS",
+    "detail": "show employee --body: definition exact=True, superclass present=['https://www.omg.org/spec/Commons/Organizations/OrganizationMember']",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S10a",
+    "verdict": "PASS",
+    "detail": "show nonexistent -> rc=2, stderr=\"'Unknown concept: nonexistent-concept'\"",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S10b",
+    "verdict": "PASS",
+    "detail": "query tags=fibo -> 4 matches",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S10c",
+    "verdict": "PASS",
+    "detail": "show 'Employee' (capitalized id) -> rc=2 (ids are case-sensitive, exact match only)",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S10d",
+    "verdict": "UNSUPPORTED",
+    "detail": "show 'employ' (partial id) -> rc=2; no fuzzy/prefix lookup",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S2a",
+    "verdict": "PASS",
+    "detail": "query resource=<Employee IRI> -> ['employee']",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S2b",
+    "verdict": "PASS",
+    "detail": "query resource=<Organization IRI> (external, not in bundle) -> []",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S3a-graph",
+    "verdict": "UNSUPPORTED",
+    "detail": "graph employee d2 nodes=['employee', 'employer', 'employment']; OrganizationMember NOT a node (external); edges are body links only, no subclass edges | RE-SCORED: per spec S6.4 graph edges are links + path fields only; a subclass chain is not a graph property. The chain is recoverable via show (S3b PASS). Runtime is spec-correct; the original FAIL was a harness expectation error.",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S3b-show",
+    "verdict": "PASS",
+    "detail": "show employee x-fibo-subclass-of=['https://www.omg.org/spec/Commons/Organizations/OrganizationMember']; chain terminates at external boundary (OrganizationMember defined in OMG Commons, not in slice)",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S4a",
+    "verdict": "PASS",
+    "detail": "backlinks employee -> ['employer', 'employment']; gold reverse deps: Employer (hasEmployee), Employment (hasEmployedParty)",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S4b",
+    "verdict": "PASS",
+    "detail": "query x-fibo-subclass-of=employee -> [] (rc=0); gold: zero direct subclasses in slice. Works via the converter's x-fibo-subclass-of field, not a dedicated runtime subclass feature",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S5a",
+    "verdict": "FAIL",
+    "detail": "x-fibo-imports lists 11 entries incl. module IRI itself; gold direct imports = 10",
+    "attribution": "converter"
+   },
+   {
+    "id": "S5b",
+    "verdict": "UNSUPPORTED",
+    "detail": "no runtime command computes an owl:imports closure; transitive closure beyond 1 hop is BLOCKED (imported ontologies not in slice)",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S6",
+    "verdict": "PASS",
+    "detail": "compose employee d2 files=['employee.md', 'employer.md', 'employment.md']; composed context contains both restrictions=True; domain answer derivable: employed in Employment, by Employer",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S7",
+    "verdict": "PASS",
+    "detail": "catalog=4 concepts, query type='Ontology Class'=4; gold 4",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S8a",
+    "verdict": "PASS",
+    "detail": "lint-links -> []",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S8b",
+    "verdict": "PASS",
+    "detail": "coverage: 4/6 classes projected, 9/9 local restrictions in frontmatter (3/3/2/1), 8 module ObjectProperties as concepts: 0 by design",
+    "attribution": "converter"
+   },
+   {
+    "id": "S9a",
+    "verdict": "PASS",
+    "detail": "trust -> {'concept_count': 4, 'okf_version': '0.3', 'stale_count': 0, 'status': {'stable': 4}, 'trust_tiers': {'machine-confirmed': 4}}",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S9b",
+    "verdict": "UNSUPPORTED",
+    "detail": "verify-sources -> {'checked': 0, 'mismatched': 0, 'missing': 0, 'problems': []}; checked=0 is vacuous (sources are external IRIs); zero checked is NOT verified integrity",
+    "attribution": "runtime"
+   },
+   {
+    "id": "S9c",
+    "verdict": "PASS",
+    "detail": "source file sha256 match provenance.json: True",
+    "attribution": "converter"
+   }
+  ]
+ },
+ "step3_full_bundle_0_2_scale": {
+  "counts_note": "Three counts differ by 1-2 and are reconciled here: runtime catalog 16468 records (includes 1 record with type None for a typeless Index.md file); precise YAML census 16467 typed concepts (11964 Individual, 2996 Class, 1211 Property, 296 Definition) + 343 files with no frontmatter (342 lowercase index.md + 1 capital-I Index.md) + 1 root index.md (frontmatter, no type, reserved); producer manifest claims 16469 projected / 2998 classes - the manifest over-counts classes by 2 vs the files on disk.",
+  "command_timings_s": {
+   "cold": {
+    "discover": 17.83,
+    "bundle-info": 36.08,
+    "catalog-short": 21.89,
+    "query-class": 12.66,
+    "trust": 12.97,
+    "conformance": 13.11,
+    "lint-links": 13.44,
+    "verify-sources": 14.11,
+    "computations": 12.62
+   },
+   "warm_same_cache": {
+    "catalog-short": 13.65,
+    "trust": 13.29,
+    "conformance": 15.62
+   }
+  },
+  "findings": [
+   {
+    "id": "F1",
+    "severity": "high",
+    "component": "runtime",
+    "text": "Runtime declares the whole 16K bundle NON-conformant over a single file: concepts/fibo/FND/Arrangements/IdentifiersAndIndices/Index.md - a directory index with no frontmatter (capital-I 'Index.md', so not the reserved lowercase index.md). Per spec S3.2 rule 2 a .md file with no frontmatter is not a concept and 'does not affect conformance', and the S12.1 fallback list does not include a type-required rule. The runtime applies a v0.2-era 'type required' rule to legacy bundles (api.py conformance: the missing-type error counts when legacy). Under the normative v0.3 spec the bundle is conformant; the runtime verdict is over-strict. The same file is also wrongly included in the catalog as a record with type None (inflating concept_count to 16468)."
+   },
+   {
+    "id": "F2",
+    "severity": "medium",
+    "component": "runtime",
+    "text": "Per-invocation latency at 16K concepts is ~13 s even with a warm cache (catalog 13.65 s, trust 13.29 s, conformance 15.62 s vs cold 21.89/12.97/13.11 s); bundle-info took 36.08 s cold and 12.70/15.39 s warm while returning only {okf_version: '0.2'}. The cache saves little at this scale; peak child RSS ~984 MB. At 4 concepts every command is ~0.2 s."
+   },
+   {
+    "id": "F3",
+    "severity": "info",
+    "component": "runtime/converter",
+    "text": "verify-sources on the full 0.2 bundle: checked 16707, mismatched 0, missing 0 - the 0.2 bundle's sources resolve to local files and all check out (unlike the 4-concept bundle, whose sources are external IRIs)."
+   },
+   {
+    "id": "F4",
+    "severity": "info",
+    "component": "runtime",
+    "text": "lint-links on the full bundle: 589 items - 586 orphans (info), 2 parse errors (both the same Index.md file), 1 genuine broken link (Underwriting -> /concepts/fibo/BP/SecuritiesIssuance/EquitiesIPOIssuance/syndicateMember.md, file missing). Broken links are correctly warnings, not conformance errors."
+   },
+   {
+    "id": "F5",
+    "severity": "info",
+    "component": "runtime",
+    "text": "trust on the full bundle: 16468 concepts, all unverified, 0 stale. computations: [] (no computation concepts in the 0.2 bundle). query type='Ontology Class' returns 2996, matching the file census (not the manifest's 2998)."
+   }
+  ]
+ },
+ "step4_regressions": {
+  "counts": {
+   "PASS": 40,
+   "FAIL": 1
+  },
+  "fixtures": "hidden_files/eval-2026-11-29/fixtures/ (reg-v03, reg-v02, reg-v03-legacy, reg-comp, reg-cache; 45 files + 1 escaping symlink)",
+  "notes": [
+   "R1e: conformance correctly FAILS on log.md carrying frontmatter (spec S9/S11.1.2); typeless files do not fail conformance on v0.3.",
+   "R6b: computations display states attested / not attested / not attestable with an {ok, reason} verdict - all three verified.",
+   "First regression run showed cross-root cache contamination; it could NOT be reproduced in three targeted replays (R7d, R7e, exact-sequence replay all PASS) - recorded as a transient, unreproduced anomaly, not a confirmed defect.",
+   "R7: cache cold/warm identical; edits visible; add/delete reflected; same cache dir across roots A->B->C->A returns correct per-root results."
+  ],
+  "checks": [
+   {
+    "id": "R1a-typeless",
+    "verdict": "PASS",
+    "spec": "S3.2",
+    "detail": "catalog ids include typeless/notype? typeless=False, notype=False"
+   },
+   {
+    "id": "R1b-reserved",
+    "verdict": "PASS",
+    "spec": "S3.1",
+    "detail": "index/log as concepts? index=False, log=False"
+   },
+   {
+    "id": "R1c-unknown-type",
+    "verdict": "PASS",
+    "spec": "S4.1",
+    "detail": "weird in catalog: True"
+   },
+   {
+    "id": "R1d-nested-ext",
+    "verdict": "PASS",
+    "spec": "S4.1",
+    "detail": "show weird x-custom={'nested': {'deep': 42}}"
+   },
+   {
+    "id": "R1e-conformance",
+    "verdict": "PASS",
+    "spec": "S9/S11.1",
+    "detail": "conformance -> conformant=False, errors=['log'] (want ONLY log: frontmatter on log.md violates S9; typeless files must not fail)"
+   },
+   {
+    "id": "R1f-hidden-dotfile",
+    "verdict": "PASS",
+    "spec": "S3.2.4",
+    "detail": "dotfile .hidden.md in catalog"
+   },
+   {
+    "id": "R1g-escape-symlink",
+    "verdict": "PASS",
+    "spec": "S3.2.5",
+    "detail": "symlink escape.md (points to /etc/hostname) treated as concept/file"
+   },
+   {
+    "id": "R2a-links",
+    "verdict": "FAIL",
+    "spec": "S6.1/6.2",
+    "detail": "a.md links found=[('../../outside.md', None, False), ('/sub/c.md', 'sub/c', False), ('<my file.md>', 'my file', False), ('B.md', None, False), ('b.md', 'b', False), ('b.md#sec', 'b', False), ('https://example.com/x', None, True), ('my%20file.md', 'my file', False)]; missing expectations=[('../../outside.md', None, True)]"
+   },
+   {
+    "id": "R2b-case-sensitive",
+    "verdict": "PASS",
+    "spec": "S6",
+    "detail": "lint-links flags B.md (case mismatch) as broken: [{\"id\": \"f-dateonly\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-dep\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-fresh\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-malformed\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-nostatus\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-stale\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-tz\", \"level\": \"info\", \"type\": \"orphan\"}, {\"id\": \"f-weirds"
+   },
+   {
+    "id": "R2c-pathfield-edge",
+    "verdict": "PASS",
+    "spec": "S6.4",
+    "detail": "graph sub/d edges=[{'direction': 'forward', 'source': 'sub/d', 'target': 'sub/c', 'via': 'superseded_by'}]; superseded_by (path field) should be a graph edge per S6.4"
+   },
+   {
+    "id": "R2d-legacy-02",
+    "verdict": "PASS",
+    "spec": "S6.2/S12.1",
+    "detail": "v0.2 bundle: sub/leg.md sources data.txt (root only) -> {'checked': 1, 'mismatched': 0, 'missing': 0, 'problems': []} (legacy root fallback)"
+   },
+   {
+    "id": "R2e-no-fallback-03",
+    "verdict": "PASS",
+    "spec": "S6.2",
+    "detail": "v0.3 bundle: same layout -> {'checked': 1, 'mismatched': 0, 'missing': 1, 'problems': [{'id': 'sub/leg', 'resource': 'data.txt', 'type': 'missing'}]} (no root fallback in 0.3)"
+   },
+   {
+    "id": "R3-t-human",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-human trust_tier=human-reviewed, want human-reviewed"
+   },
+   {
+    "id": "R3-t-stale-human",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-stale-human trust_tier=machine-confirmed, want machine-confirmed"
+   },
+   {
+    "id": "R3-t-noby",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-noby trust_tier=unverified, want unverified"
+   },
+   {
+    "id": "R3-t-noat",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-noat trust_tier=unverified, want unverified"
+   },
+   {
+    "id": "R3-t-team",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-team trust_tier=machine-confirmed, want machine-confirmed"
+   },
+   {
+    "id": "R3-t-genonly",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-genonly trust_tier=unverified, want unverified"
+   },
+   {
+    "id": "R3-t-bare",
+    "verdict": "PASS",
+    "spec": "S5.3",
+    "detail": "show t-bare trust_tier=human-reviewed, want human-reviewed"
+   },
+   {
+    "id": "R4-f-stale",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-stale: is_stale=True (want True), is_current=True (want True)"
+   },
+   {
+    "id": "R4-f-fresh",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-fresh: is_stale=False (want False), is_current=True (want True)"
+   },
+   {
+    "id": "R4-f-malformed",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-malformed: is_stale=True (want True), is_current=True (want True)"
+   },
+   {
+    "id": "R4-f-nostatus",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-nostatus: is_stale=False (want False), is_current=True (want True)"
+   },
+   {
+    "id": "R4-f-weirdstatus",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-weirdstatus: is_stale=False (want False), is_current=False (want False)"
+   },
+   {
+    "id": "R4-f-dep",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-dep: is_stale=False (want False), is_current=False (want False)"
+   },
+   {
+    "id": "R4-f-dateonly",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-dateonly: is_stale=True (want True), is_current=True (want True)"
+   },
+   {
+    "id": "R4-f-tz",
+    "verdict": "PASS",
+    "spec": "S5.4/5.5",
+    "detail": "show f-tz: is_stale=False (want False), is_current=True (want True)"
+   },
+   {
+    "id": "R5a-graph-neighborhood",
+    "verdict": "PASS",
+    "spec": "S6.4",
+    "detail": "graph a d2 nodes=['a', 'b', 'f-dep', 'my file', 'sub/c', 'sub/d']"
+   },
+   {
+    "id": "R5b-resource-query",
+    "verdict": "PASS",
+    "spec": "S4.1",
+    "detail": "query resource=/sub/c.md -> [] (no concept has that resource; expect [])"
+   },
+   {
+    "id": "R5c-nested-filter",
+    "verdict": "PASS",
+    "spec": "S4.1",
+    "detail": "query x-custom.nested.deep=42 -> ['weird'] (nested filter support?)"
+   },
+   {
+    "id": "R5d-status-filter",
+    "verdict": "PASS",
+    "spec": "S5.4",
+    "detail": "query status=deprecated -> ['f-dep', 'sub/d']"
+   },
+   {
+    "id": "R6a-verify-sources",
+    "verdict": "PASS",
+    "spec": "S5.1",
+    "detail": "verify-sources on reg-v03 -> {'checked': 4, 'mismatched': 1, 'missing': 1, 'problems': [{'actual': '0f854949157a914f581b34004efa45c5a0c2d4d782440a4be4730f04452bdc76', 'expected': '0000000000000000000000000000000000000000000000000000000000000000', 'id': 's-bad', 'resource': 'data.txt', 'type': 'mismatched'}, {'id': 's-missing', 'resource': 'nope.txt', 'type': 'missing'}]} (checked=4: ok+bad+missing+scope-descriptor-counted; mismatched=1; missing=1)"
+   },
+   {
+    "id": "R6b-comp-full",
+    "verdict": "PASS",
+    "spec": "S10.2/10.5",
+    "detail": "computations comp-full -> {\"attestable\": true, \"attestation_display\": \"attested\", \"computation_source\": {\"code\": \"1+1\\n\", \"kind\": \"inline\", \"language\": \"python\"}, \"id\": \"comp-full\", \"parameters\": [], \"runtime\": \"python\", \"verdict\": {\"ok\": true, \"reason\": \"runtime, attester and computation source are all present\"}, \"warnings\" (want attested + {ok, reason} verdict)"
+   },
+   {
+    "id": "R6b-comp-noatt",
+    "verdict": "PASS",
+    "spec": "S10.2/10.5",
+    "detail": "computations comp-noatt -> {\"attestable\": true, \"attestation_display\": \"not attested\", \"computation_source\": {\"code\": \"1+1\\n\", \"kind\": \"inline\", \"language\": \"python\"}, \"id\": \"comp-noatt\", \"parameters\": [], \"runtime\": \"python\", \"verdict\": {\"ok\": false, \"reason\": \"computation is attestable but has no attester\"}, \"warnings\": []} (want not attested + {ok, reason} verdict)"
+   },
+   {
+    "id": "R6b-comp-noruntime",
+    "verdict": "PASS",
+    "spec": "S10.2/10.5",
+    "detail": "computations comp-noruntime -> {\"attestable\": false, \"attestation_display\": \"not attestable\", \"computation_source\": {\"kind\": \"missing\"}, \"id\": \"comp-noruntime\", \"parameters\": [], \"runtime\": null, \"verdict\": {\"ok\": false, \"reason\": \"runtime is missing; computation source is missing\"}, \"warnings\": []} (want not attestable + {ok, reason} verdict)"
+   },
+   {
+    "id": "R7a-cold-warm-same",
+    "verdict": "PASS",
+    "spec": "cache",
+    "detail": "cold catalog n=1, warm identical=True"
+   },
+   {
+    "id": "R7b-edit-visible",
+    "verdict": "PASS",
+    "spec": "cache",
+    "detail": "after edit, catalog description='CHANGED' (cache must reflect edits)"
+   },
+   {
+    "id": "R7c-add-delete",
+    "verdict": "PASS",
+    "spec": "cache",
+    "detail": "after add two + delete one, catalog ids=['two']"
+   },
+   {
+    "id": "R7d-cache-isolation",
+    "verdict": "PASS",
+    "spec": "cache",
+    "detail": "same cache dir reused for reg-v03 then reg-v02: second catalog ids=['sub/leg'] (want only sub/leg; leak = stale cross-root results)"
+   },
+   {
+    "id": "R7e-cache-root-switch",
+    "verdict": "PASS",
+    "spec": "cache",
+    "detail": "after A->B->C->A on one cache dir: A catalog has t-human=True, show t-human tier=human-reviewed"
+   },
+   {
+    "id": "R2a2-outside-lint",
+    "verdict": "PASS",
+    "spec": "S6",
+    "detail": "lint-links entries mentioning ../../outside.md: [{'id': 'a', 'level': 'warning', 'target': '../../outside.md', 'type': 'broken_link'}] (outside-root targets should be marked external, never read)"
+   }
+  ]
+ },
+ "step5_agent_comparison": {
+  "design": "Arms A (runtime + skill), B (plain file reads/terminal/ad-hoc Python), C (runtime CLI, no skill instructions). Identical 6 tasks (T1-T6) on the 4-concept 0.3 bundle, fresh subagent sessions, 3 repeats per arm, randomized spawn order, cold caches (each run its own bundle copy + cache dir). Gold answers held by the coordinator only. Token figures are character-based estimates (chars/4), explicitly labeled as estimates; no exact token telemetry is available.",
+  "gold_summary": "T1 definition + superclass OrganizationMember; T2 employer; T3 chain Employee -> OrganizationMember, stops (external); T4 employed in Employment, by Employer; T5 4 concepts, all Ontology Class; T6 nonexistent not found, tag fibo = 4.",
+  "runs": [
+   {
+    "run": "A1",
+    "arm": "A",
+    "correct": "6/6",
+    "elapsed_s": 24,
+    "tool_calls": 6,
+    "chars_read": "~12700 (+~35000 CLI output)",
+    "unsupported_claims": 0
+   },
+   {
+    "run": "A2",
+    "arm": "A",
+    "correct": "6/6",
+    "elapsed_s": 26,
+    "tool_calls": 12,
+    "chars_read": "~14700",
+    "unsupported_claims": 0,
+    "note": "query --short flag error (not accepted by query)"
+   },
+   {
+    "run": "A3",
+    "arm": "A",
+    "correct": "6/6",
+    "elapsed_s": 23,
+    "tool_calls": 6,
+    "chars_read": "~28000 (skill ~9500 + files + composed copies)",
+    "unsupported_claims": 0
+   },
+   {
+    "run": "B1",
+    "arm": "B",
+    "correct": "6/6",
+    "elapsed_s": 16,
+    "tool_calls": 9,
+    "chars_read": "~13801",
+    "unsupported_claims": 0
+   },
+   {
+    "run": "B2",
+    "arm": "B",
+    "correct": "6/6",
+    "elapsed_s": 15,
+    "tool_calls": 10,
+    "chars_read": "~13801",
+    "unsupported_claims": 0
+   },
+   {
+    "run": "B3",
+    "arm": "B",
+    "correct": "6/6",
+    "elapsed_s": 18,
+    "tool_calls": 10,
+    "chars_read": "~13801",
+    "unsupported_claims": 0
+   },
+   {
+    "run": "C1",
+    "arm": "C",
+    "correct": "6/6",
+    "elapsed_s": 44,
+    "tool_calls": 13,
+    "chars_read": "~20200",
+    "unsupported_claims": 0,
+    "note": "compose without --output-dir wrote into the bundle (.cache); cleaned up after"
+   },
+   {
+    "run": "C2",
+    "arm": "C",
+    "correct": "6/6",
+    "elapsed_s": 45,
+    "tool_calls": 17,
+    "chars_read": "~22886",
+    "unsupported_claims": 0,
+    "note": "query tag= (singular) returns []; tags= works"
+   },
+   {
+    "run": "C3",
+    "arm": "C",
+    "correct": "6/6",
+    "elapsed_s": 37,
+    "tool_calls": 12,
+    "chars_read": "~12653",
+    "unsupported_claims": 0,
+    "note": "compose without --output-dir wrote into the bundle (.cache); cleaned up after; query tag= returns [], tags= works"
+   }
+  ],
+  "arm_summaries": {
+   "A_runtime_plus_skill": {
+    "correct": "18/18",
+    "elapsed_s_mean": 24.3,
+    "tool_calls_mean": 8.0,
+    "chars_read_range": "~12700-28000",
+    "skill_file_chars": "~9500 (~2400 tokens est.)"
+   },
+   "B_plain": {
+    "correct": "18/18",
+    "elapsed_s_mean": 16.3,
+    "tool_calls_mean": 9.7,
+    "chars_read": "~13801 each"
+   },
+   "C_runtime_no_skill": {
+    "correct": "18/18",
+    "elapsed_s_mean": 42.0,
+    "tool_calls_mean": 14.0,
+    "chars_read_range": "~12653-22886"
+   }
+  },
+  "interpretation": [
+   "Correctness did not differ between arms on this 4-concept bundle (all 9 runs 6/6, 0 unsupported claims). The bundle is 14 KB of text; plain grep/read is trivially sufficient, so this comparison measures cost/effort, not accuracy, at this scale.",
+   "Arm C (runtime without skill) was slowest (mean 42 s vs A 24.3 s, B 16.3 s): without skill guidance the agent explored the CLI (--help, flag errors, the singular 'tag=' dead end) and twice tripped the compose-into-bundle default.",
+   "Arm A was ~42% faster than C and used ~43% fewer tool calls - the skill's value on this task is navigation/discovery, not answer quality.",
+   "Arm B was fastest overall, because the task data is tiny. The arms' relative value at full (16K-concept) scale was NOT measured - a plain-tools agent would have to aggregate 16K files by hand, while the runtime answers catalog/query in ~13 s. Repeating T5-style aggregation on the full bundle is the obvious follow-up."
+  ]
+ },
+ "full_fibo_0_3_conversion_attempt": {
+  "compiler": "fibo-okf-compiler 0.2.0 (converter/fibo_to_okf.py), one module per invocation, --generated-at 2026-11-29T05:00:00Z",
+  "modules_attempted": 19,
+  "passing": 12,
+  "failing": 7,
+  "per_module": {
+   "Accounting": {
+    "rc": 1,
+    "elapsed_s": 0.68,
+    "md_files": 0,
+    "stdout_tail": "",
+    "stderr_tail": "tology/FND/Accounting/AccountingEquity/FinancialAsset: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/Income: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/Income: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/OwnersEquity: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/OwnersEquity: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PaidInCapital: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PaidInCapital: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PhysicalAsset: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PhysicalAsset: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/RetainedEarnings: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/RetainedEarnings: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/ShareholdersEquity: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/ShareholdersEquity: no skos:definition or rdfs:comment\n"
+   },
+   "AgentsAndPeople": {
+    "rc": 1,
+    "elapsed_s": 0.33,
+    "md_files": 0,
+    "stdout_tail": "",
+    "stderr_tail": "fibo_to_okf.py: OWL consistency check FAILED:\n  - https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/AutomatedSystem: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/AutomatedSystem: no skos:definition or rdfs:comment\n"
+   },
+   "Agreements": {
+    "rc": 0,
+    "elapsed_s": 0.35,
+    "md_files": 11,
+    "stdout_tail": "fibo_to_okf.py: parsed 3 file(s), 786 triples\nfibo_to_okf.py: emitted 9 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Agreements\nfibo_to_okf.py: skipped 47 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (9 classes)\n",
+    "stderr_tail": ""
+   },
+   "Arrangements": {
+    "rc": 0,
+    "elapsed_s": 0.39,
+    "md_files": 3,
+    "stdout_tail": "fibo_to_okf.py: parsed 9 file(s), 1063 triples\nfibo_to_okf.py: emitted 1 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Arrangements\nfibo_to_okf.py: skipped 56 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (1 classes)\n",
+    "stderr_tail": ""
+   },
+   "DatesAndTimes": {
+    "rc": 0,
+    "elapsed_s": 0.34,
+    "md_files": 9,
+    "stdout_tail": "fibo_to_okf.py: parsed 4 file(s), 751 triples\nfibo_to_okf.py: emitted 7 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/DatesAndTimes\nfibo_to_okf.py: skipped 28 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (7 classes)\n",
+    "stderr_tail": ""
+   },
+   "GoalsAndObjectives": {
+    "rc": 0,
+    "elapsed_s": 0.31,
+    "md_files": 2,
+    "stdout_tail": "fibo_to_okf.py: parsed 2 file(s), 301 triples\nfibo_to_okf.py: emitted 0 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/GoalsAndObjectives\nfibo_to_okf.py: skipped 21 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (0 classes)\n",
+    "stderr_tail": ""
+   },
+   "Law": {
+    "rc": 0,
+    "elapsed_s": 0.36,
+    "md_files": 29,
+    "stdout_tail": "fibo_to_okf.py: parsed 3 file(s), 500 triples\nfibo_to_okf.py: emitted 27 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Law\nfibo_to_okf.py: skipped 11 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (27 classes)\n",
+    "stderr_tail": ""
+   },
+   "Organizations": {
+    "rc": 0,
+    "elapsed_s": 0.3,
+    "md_files": 6,
+    "stdout_tail": "fibo_to_okf.py: parsed 2 file(s), 172 triples\nfibo_to_okf.py: emitted 4 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Organizations\nfibo_to_okf.py: skipped 2 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (4 classes)\n",
+    "stderr_tail": ""
+   },
+   "OwnershipAndControl": {
+    "rc": 0,
+    "elapsed_s": 0.32,
+    "md_files": 7,
+    "stdout_tail": "fibo_to_okf.py: parsed 4 file(s), 534 triples\nfibo_to_okf.py: emitted 5 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/OwnershipAndControl\nfibo_to_okf.py: skipped 26 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (5 classes)\n",
+    "stderr_tail": ""
+   },
+   "Parties": {
+    "rc": 0,
+    "elapsed_s": 0.29,
+    "md_files": 2,
+    "stdout_tail": "fibo_to_okf.py: parsed 2 file(s), 149 triples\nfibo_to_okf.py: emitted 0 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Parties\nfibo_to_okf.py: skipped 6 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (0 classes)\n",
+    "stderr_tail": ""
+   },
+   "Places": {
+    "rc": 1,
+    "elapsed_s": 0.36,
+    "md_files": 0,
+    "stdout_tail": "",
+    "stderr_tail": "fibo_to_okf.py: OWL consistency check FAILED:\n  - https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/PhysicalAddressingScheme: restriction without owl:onProperty\n"
+   },
+   "ProductsAndServices": {
+    "rc": 0,
+    "elapsed_s": 0.34,
+    "md_files": 2,
+    "stdout_tail": "fibo_to_okf.py: parsed 3 file(s), 462 triples\nfibo_to_okf.py: emitted 0 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/ProductsAndServices\nfibo_to_okf.py: skipped 32 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (0 classes)\n",
+    "stderr_tail": ""
+   },
+   "Relations": {
+    "rc": 0,
+    "elapsed_s": 0.32,
+    "md_files": 2,
+    "stdout_tail": "fibo_to_okf.py: parsed 2 file(s), 184 triples\nfibo_to_okf.py: emitted 0 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Relations\nfibo_to_okf.py: skipped 1 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (0 classes)\n",
+    "stderr_tail": ""
+   },
+   "TransactionsExt": {
+    "rc": 1,
+    "elapsed_s": 0.35,
+    "md_files": 0,
+    "stdout_tail": "",
+    "stderr_tail": "fibo_to_okf.py: OWL consistency check FAILED:\n  - https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/MarketTransactions/MarketTransactionInvoicingTerms: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/MarketTransactions/MarketTransactionPaymentTerms: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/MarketTransactions/TransactionCounterparty: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/MarketTransactions/TransactionPrincipal: no skos:definition or rdfs:comment\n"
+   },
+   "Utilities": {
+    "rc": 0,
+    "elapsed_s": 0.37,
+    "md_files": 27,
+    "stdout_tail": "fibo_to_okf.py: parsed 3 file(s), 565 triples\nfibo_to_okf.py: emitted 25 concepts to /home/hatch/workspace/goals/grow-okf-runtime-adoption/hidden_files/eval-2026-11-29/runs/full03/Utilities\nfibo_to_okf.py: skipped 5 external restriction-only class(es)\nfibo_to_okf.py: OWL consistency check passed (25 classes)\n",
+    "stderr_tail": ""
+   },
+   "BE/Corporations": {
+    "rc": 1,
+    "stdout_tail": "",
+    "stderr_tail": "os:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PubliclyHeldCompany: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PubliclyHeldCompany: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme: no skos:definition or rdfs:comment\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/ReligiousCorporation: no rdfs:label\n  - https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/ReligiousCorporation: no skos:definition or rdfs:comment\n"
+   },
+   "BE/FunctionalEntities": {
+    "rc": 0,
+    "md_files": 13,
+    "note": "non-FND module converts; compiler is domain-agnostic, not FND-only"
+   },
+   "BE/GovernmentEntities": {
+    "rc": 1,
+    "note": "OWL consistency check FAILED: restriction without owl:onProperty (FederalGovernment, FederatedSovereignty)"
+   },
+   "BP/SecuritiesIssuance": {
+    "rc": 1,
+    "note": "OWL consistency check FAILED: classes with no skos:definition or rdfs:comment (PoolConformanceCriteria, RegisterSecurity, SuitableForIssue)"
+   }
+  },
+  "fnd": "11/15 pass; failing: Accounting, AgentsAndPeople, Places, TransactionsExt - all on the OWL consistency check (classes with no rdfs:label and/or no skos:definition or rdfs:comment; Places also has a restriction without owl:onProperty). Passing FND modules emitted 78 concepts (100 md files incl. index/log); the Law bundle validates conformant (0/0/0, 27 concepts).",
+  "non_fnd": "BE/FunctionalEntities CONVERTED (11 concepts) - the compiler is domain-agnostic, NOT FND-only; the earlier 'FND-only' claim is wrong. BE/Corporations, BE/GovernmentEntities, BP/SecuritiesIssuance fail on the same consistency gate.",
+  "verdict": "A full-FIBO 0.3 bundle is NOT producible with the current converter as-is: 4/15 FND modules (plus others across domains) are blocked by the consistency gate, there is no all-modules driver (single-module only), and per-module output covers only classes defined in each module's own files (vs owl2okf's whole-ontology 16467-concept 0.2 bundle). Unblocking needs a decision on the gate (skip/relax vs fix upstream FIBO annotations) plus an all-modules driver."
+ },
+ "verdicts": {
+  "fibo_okf_bundle": {
+   "correctness": "Content of the 4-concept 0.3 slice matches the pinned RDF gold on every checked field except one: x-fibo-imports lists 11 entries, gold direct imports = 10 - the converter includes the module's own IRI (FormalOrganizations) as an import of itself. All definitions, bodies, resources, superclasses and restrictions match. The 0.2 full bundle's producer manifest over-counts classes by 2 (2998 claimed vs 2996 on disk).",
+   "reproducibility": "Rebuilds are byte-identical for concept/index/log content (modulo timestamps and validation.json's random temp cache paths).",
+   "agent_usefulness": "The 4-concept slice answers every tested question; the full 0.2 bundle is usable for scale replication with the version caveat."
+  },
+  "okf_runtime": {
+   "correctness": "Spec-conformant on v0.3 in 40/41 regression checks and 15/21 scenario checks (2 FAILs share one converter root cause; 4 UNSUPPORTED are missing features, not errors). Two genuine deviations: (1) over-strict conformance on legacy (0.2) bundles - a typeless non-concept file makes the whole 16K bundle non-conformant, contradicting spec S3.2/S11.1; (2) outside-root link targets reported external=false instead of external=true (spec S6), though they are flagged as broken links and never read. Minor: scope descriptors count as 'checked' in verify-sources; singular query tag= returns [] while tags= works; compose ignores --cache-dir and writes into the bundle.",
+   "agent_usefulness": "With the skill, agents answer all tested questions (18/18 across 3 repeats) faster than without it (mean 24 s vs 42 s, 8 vs 14 tool calls). Without the skill the CLI is still fully usable but costs exploration. Plain tools beat both on a 4-concept bundle (16 s) - the runtime's value is at scale, where it answers aggregations in ~13 s per call.",
+   "context_cost": "Skill file ~9500 chars (~2400 tokens est.); CLI JSON output is verbose (catalog --short on the full bundle is ~5.0 MB, query class ~7.7 MB). At 16K concepts every invocation costs ~13 s even warm (cache saves little) and ~1 GB peak RSS.",
+   "reproducibility": "60/60 unit tests pass; deterministic CLI JSON; cache is root-aware and reflects edits/adds/deletes (verified)."
+  },
+  "fibo_okf_converter": {
+   "correctness": "7/7 unit tests pass; Organizations slice is a faithful projection of the pinned RDF except the self-import (module IRI listed as its own import). The OWL consistency gate rejects 4/15 FND modules and others across domains on missing labels/definitions and one malformed restriction - a deliberate strictness that blocks full-corpus conversion.",
+   "agent_usefulness": "Single-module CLI is simple and repeatable (build_bundle.py); no all-modules driver exists.",
+   "reproducibility": "Rebuilds byte-identical for content; provenance.json records source hashes, git revision, profile digest and dependency versions."
+  }
+ },
+ "counts": {
+  "scenarios": {
+   "FAIL": 2,
+   "PASS": 15,
+   "UNSUPPORTED": 4
+  },
+  "regressions": {
+   "PASS": 40,
+   "FAIL": 1
+  },
+  "comparison_runs": "9 runs, 54/54 task answers correct (6/6 each)",
+  "overall_checks_excluding_comparison": "21 scenario + 41 regression = 62 checks: 55 PASS, 3 FAIL (2 share one root cause), 4 UNSUPPORTED"
+ },
+ "blocked": [
+  {
+   "item": "Transitive owl:imports closure (S5b)",
+   "reason": "No runtime command computes an imports closure and the imported ontologies are not in the slice; beyond 1 hop is BLOCKED, not merely unsupported."
+  },
+  {
+   "item": "Full-FIBO 0.3 bundle",
+   "reason": "See conversion attempt: consistency gate blocks 4/15 FND modules and others; no all-modules driver. NOT marked blocked for lack of corpus - the 0.2 full bundle (16467 concepts) was located, inventoried and used for scale replication."
+  }
+ ],
+ "limitations": [
+  "Step-5 comparison used the 4-concept bundle; at that scale plain tools are trivially sufficient, so the comparison measures cost/effort, not accuracy. Full-scale agent comparison was not run.",
+  "Token figures are character-based estimates (chars/4); no exact token telemetry is available from the subagent runs.",
+  "The first regression run showed cross-root cache contamination that could not be reproduced in three targeted replays; recorded as a transient, unreproduced anomaly.",
+  "Full-bundle results are from the OKF 0.2 bundle (owl2okf 0.1.0); they are scale/capability replication only and are not presented as 0.3 results.",
+  "Gold answers cover the Organizations slice only; the full-bundle census is a file-level YAML census, not a per-concept SPARQL gold.",
+  "Evaluation ran on one machine (1.5 shared CPUs, 6 GB RAM); the ~13 s per-invocation latency at 16K concepts is machine-dependent."
+ ],
+ "evidence_paths": {
+  "scenarios": "hidden_files/eval-2026-11-29/evidence/scenarios.json",
+  "scenario_cmd_outputs": "hidden_files/eval-2026-11-29/evidence/cmd-*.json",
+  "regressions": "hidden_files/eval-2026-11-29/evidence/regress.json",
+  "full_bundle_timings": "hidden_files/eval-2026-11-29/evidence/full-timings.txt",
+  "full_bundle_outputs": "hidden_files/eval-2026-11-29/evidence/full/",
+  "conversion_attempt": "hidden_files/eval-2026-11-29/runs/full03/conversion-results.json",
+  "gold_answers": "hidden_files/eval-2026-11-29/gold/gold.json (coordinator only, never in agent contexts)",
+  "comparison_runs": "hidden_files/eval-2026-11-29/runs/cmp/{A,B,C}{1,2,3}/",
+  "rebuilds": "hidden_files/eval-2026-11-29/rebuild/{a,b,p1,p2}"
+ }
+}
