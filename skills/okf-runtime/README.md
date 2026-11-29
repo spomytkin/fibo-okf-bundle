@@ -9,8 +9,10 @@ code) and documents the v0.2-vs-v0.3 behaviour that changes the answers.
 - `SKILL.md` — command reference, trust/freshness/attestation vocabulary
   (v0.3 spec terms), v0.2-vs-v0.3 differences, workflows.
 - `skill.yaml` — skill metadata (`name: okf-runtime`, `include_in_prompt: false`).
-- `config.yaml` — the two local runtime checkout paths (`runtime_main`,
-  `runtime_musework`). No bundle path is stored anywhere in this skill.
+- `config.yaml` — the two OKF Runtime checkout paths (`runtime_main`,
+  `runtime_musework`). Point them at your own checkouts of
+  https://github.com/spomytkin/OKF-Runtime. No bundle path is stored
+  anywhere in this skill.
 - `scripts/okf_run.py` — stdlib-only helper: resolves `--runtime
   main|musework|<path>` and `--bundle <dir>`, then forwards the command to
   `python3 -B -m okf_runtime.cli` in that checkout. Exit code is the CLI's.
@@ -19,11 +21,11 @@ code) and documents the v0.2-vs-v0.3 behaviour that changes the answers.
 
 | Clone | Path | Branch / commit | Version | Tests |
 |---|---|---|---|---|
-| main (released) | `~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime` | main at `3ab082c` | 0.2 | 9/9 (`python3 -B -m unittest discover -s tests`, 0.099 s) |
-| musework (v0.3 consumer work, PR #7, unmerged) | `~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime-musework` | musework at `f38d168` | 0.3.0 | 59/59 (`python3 -B -m unittest discover -s tests`, 8.566 s) |
+| main (released) | OKF Runtime checkout, `main` | main at `3ab082c` | 0.2 | 9/9 (`python3 -B -m unittest discover -s tests`, 0.099 s) |
+| musework (v0.3 consumer work, PR #7, unmerged) | OKF Runtime checkout, `codex/okf-v0.3-consumer` | musework at `f38d168` | 0.3.0 | 59/59 (`python3 -B -m unittest discover -s tests`, 8.566 s) |
 
 Test suites re-run 2026-11-28 for this skill; both green. Do not modify
-either clone's code from this skill.
+either checkout's code from this skill.
 
 ## Command verification (2026-11-28)
 

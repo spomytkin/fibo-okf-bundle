@@ -2,7 +2,7 @@
 
 ## Run it
 
-- Run the helper at `~/workspace/custom-skills/okf-runtime/scripts/okf_run.py` with `python3` and no extra dependencies. It only resolves which runtime checkout to use and forwards everything else to that checkout's own CLI; it never edits runtime code.
+- Run the helper at `skills/okf-runtime/scripts/okf_run.py` (from the repo root) with `python3` and no extra dependencies. It only resolves which runtime checkout to use and forwards everything else to that checkout's own CLI; it never edits runtime code.
 
 - Pass `--bundle <dir>` on every run (required; no bundle path is hard-coded) and `--runtime main | musework | <checkout-path>` to pick the runtime (default `main`). The `main` / `musework` paths come from `config.yaml` next to the skill; edit them there if the clones move.
 
@@ -14,15 +14,15 @@
 
 - Read the command's stdout before you report success, and treat a nonzero exit as a failed run. Exit 2 is an argument error (unknown command or flag); anything else, report the stderr text.
 
-- Do not fix runtime bugs. If a command fails, report the failure and the error text instead of working around it silently. Do not modify either runtime clone's code; do not publish or push anything from this skill.
+- Do not fix runtime bugs. If a command fails, report the failure and the error text instead of working around it silently. Do not modify either runtime checkout's code; do not publish or push anything from this skill.
 
 ## Pick the runtime: main (v0.2) vs musework (v0.3)
 
 - Check the bundle's declared version first: read the root `index.md` frontmatter `okf_version`, or run `bundle-info` (musework only). A bundle with `okf_version: "0.3"` needs the musework clone; `"0.2"` or no version at all is a legacy bundle and main is the released code for it.
 
-- Use `--runtime main` for v0.2 bundles and for anything that must match the released runtime: `~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime`, main branch at `3ab082c`, version 0.2, 9 tests green.
+- Use `--runtime main` for v0.2 bundles and for anything that must match the released runtime: an OKF Runtime checkout (https://github.com/spomytkin/OKF-Runtime), `main` branch at `3ab082c`, version 0.2, 9 tests green.
 
-- Use `--runtime musework` for v0.3 bundles and for conformance, bundle-info, verify-sources, and computations: `~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime-musework`, branch `musework` at `f38d168`, version 0.3.0, 59 tests green. This is unmerged consumer work (PR #7 to `codex/okf-v0.3-consumer`), not a release — say so when you report results from it.
+- Use `--runtime musework` for v0.3 bundles and for conformance, bundle-info, verify-sources, and computations: an OKF Runtime checkout on branch `codex/okf-v0.3-consumer` (PR #7, unmerged) at commit `f38d168`, version 0.3.0, 59 tests green. This is unmerged consumer work, not a release — say so when you report results from it.
 
 - The v0.3-only commands do not exist on main: `conformance`, `bundle-info`, `verify-sources`, `computations`. Running one with `--runtime main` exits 2 with `invalid choice: 'conformance' (choose from 'discover', 'catalog', 'query', 'show', 'links', 'backlinks', 'graph', 'compose', 'trust', 'lint-links')`. That is expected, not a bug: switch to `--runtime musework`.
 

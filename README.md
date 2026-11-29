@@ -1,20 +1,20 @@
 # FIBO → OKF Bundle Repo
 
 One FIBO slice compiled to an Open Knowledge Format (OKF) v0.3 bundle,
-with the skills and runtime needed to reproduce and consume it. This is
-part 3 of the local FIBO→OKF setup:
+with the skills needed to reproduce and consume it.
 
-1. **Conversion design + upstream skills** — the converter repo
-   (`../fibo-okf-converter/`, `docs/CONVERSION-DESIGN.md`).
-2. **OKF Runtime skill** — `skills/okf-runtime/` here (also installed as a
-   Muse skill at `~/workspace/custom-skills/okf-runtime/`).
-3. **This repo** — the converted bundle plus the skills, assembled so the
-   whole pipeline runs from one directory.
+- **Conversion** — the compiler lives in the converter repo:
+  https://github.com/spomytkin/fibo-okf-converter
+  (`converter/fibo_to_okf.py`, design in `docs/CONVERSION-DESIGN.md`).
+- **OKF Runtime skill** — `skills/okf-runtime/`, the in-repo skill for
+  consuming the bundle with OKF Runtime.
+- **This repo** — the converted bundle plus the skills, assembled so the
+  whole pipeline runs from one directory.
 
-No converter code lives here: the compiler is
-`../fibo-okf-converter/converter/fibo_to_okf.py` (stdlib + rdflib,
-`fibo-okf-compiler/0.1.0`). Generated output is never hand-edited to fix
-meaning — fix the compiler or the mapping, then regenerate.
+No converter code lives here: the compiler is `fibo_to_okf.py` in the
+converter repo (stdlib + rdflib, `fibo-okf-compiler/0.1.0`). Generated
+output is never hand-edited to fix meaning — fix the compiler or the
+mapping, then regenerate.
 
 ## The bundle
 
@@ -37,25 +37,25 @@ here — and are recorded in the bundle `log.md` instead.
 |---|---|
 | OKF spec / upstream skills | v0.3, upstream `open-knowledge-format/open-knowledge-format` commit `527e81a` (`okf-generate` / `okf-consume` 0.1.0) |
 | FIBO release | `2026Q3`, tag `master_2026Q3`, commit `2d73435a4419b66b7c9f44cb9763e35fe8ac7890` |
-| FIBO source | git worktree of the tag (main clone checkout untouched, still at `33a92cd34`); module files `FND/Organizations/FormalOrganizations.rdf` + `MetadataFNDOrganizations.rdf` (172 triples) |
-| OKF Runtime | `musework` clone, branch `musework` at `f38d168`, v0.3.0 — unmerged consumer work (PR #7), not a release |
+| FIBO source | FIBO repo https://github.com/edmcouncil/fibo at tag `master_2026Q3`; module files `FND/Organizations/FormalOrganizations.rdf` + `MetadataFNDOrganizations.rdf` (172 triples) |
+| OKF Runtime | v0.3.0 consumer work — branch `codex/okf-v0.3-consumer`, PR #7 (unmerged) in https://github.com/spomytkin/OKF-Runtime, at commit `f38d168`; not a release |
 | Compiler | `fibo-okf-compiler/0.1.0` |
 | `stale_after` | `2026-12-31` — **assumption:** FIBO publishes Production releases at quarter-end, so the next release after 2026Q3 lands at the end of 2026Q4. Re-run the compiler when it ships. |
 
 ## How to run the end-to-end pipeline
 
-Prerequisites: Python 3.12, PyYAML, and a venv with `rdflib` (the local
-one lives at `../hidden_files/venv-fibo-okf`, `rdflib` 7.6.0,
-`okf-schema` 0.19.0). The runtime itself is zero-dependency.
+Prerequisites: Python 3.12, PyYAML, and `pip install rdflib okf-schema`
+(verified with `rdflib` 7.6.0, `okf-schema` 0.19.0). The runtime itself
+is zero-dependency. Clone FIBO at the pinned tag `master_2026Q3`
+(https://github.com/edmcouncil/fibo).
 
 ### 1. Convert (re-run the compiler)
 
 ```bash
-# FIBO worktree at the pinned tag — create it once with:
-#   git -C ../hidden_files/fibo worktree add ../hidden_files/fibo-2026q3 master_2026Q3
-../hidden_files/venv-fibo-okf/bin/python \
-  ../fibo-okf-converter/converter/fibo_to_okf.py \
-  --fibo-dir ../hidden_files/fibo-2026q3 \
+# With FIBO cloned at the pinned tag master_2026Q3, run the compiler
+# from the converter repo (https://github.com/spomytkin/fibo-okf-converter):
+python3 <converter-repo>/converter/fibo_to_okf.py \
+  --fibo-dir <fibo-checkout> \
   --module Organizations \
   --out bundles/fibo-fnd-organizations \
   --release 2026Q3 \
@@ -81,7 +81,7 @@ python3 skills/okf-generate/scripts/validate.py bundles/fibo-fnd-organizations
 # conversion design / task spec.
 ```
 
-### 3. Consume (OKF Runtime, musework clone)
+### 3. Consume (OKF Runtime, v0.3 consumer build)
 
 ```bash
 R="python3 skills/okf-runtime/scripts/okf_run.py --runtime musework \
@@ -95,15 +95,17 @@ $R graph employee --depth 2   # 3 nodes, 12 edges (employment cluster)
 $R verify-sources # checked 0 — sources are external FIBO IRIs, not files
 ```
 
-`skills/okf-runtime/config.yaml` points at the local runtime clones
-under `../hidden_files/`; on another machine edit those two paths.
-`--cache-dir` keeps the bundle pristine (the v0.2 main CLI has no such
-flag; this bundle is v0.3, so use `--runtime musework`).
+`skills/okf-runtime/config.yaml` holds the two OKF Runtime checkout
+paths (`runtime_main`, `runtime_musework`); point them at your own
+checkouts of https://github.com/spomytkin/OKF-Runtime — `main` for the
+released v0.2 runtime, and the `codex/okf-v0.3-consumer` branch (PR #7)
+for v0.3. `--cache-dir` keeps the bundle pristine (the v0.2 main CLI has
+no such flag; this bundle is v0.3, so use `--runtime musework`).
 
 ### 4. Validate (okf-schema, optional third check)
 
 ```bash
-../hidden_files/venv-fibo-okf/bin/okf-schema validate --path bundles/fibo-fnd-organizations
+okf-schema validate --path bundles/fibo-fnd-organizations
 # 2026-11-28: exit 0, "Bundle is conformant (4 warning(s))".
 # All 4 warnings are W7 style nits (block-style YAML lists; okf-schema
 # prefers inline). Block style is valid OKF, so this was left as-is;
@@ -136,14 +138,11 @@ repo); do not edit them in place — upstream changes go through re-copy.
 The plugin manifests (`.claude-plugin/`, `.codex-plugin/`) stay in the
 converter repo, not here.
 
-## What is still open (needs Sergey)
+## What is still open
 
 - **Which FIBO release to pin for real.** `2026Q3` is the latest tagged
-  quarterly release available locally; the next release (2026Q4) will
+  quarterly release; the next release (2026Q4) will
   make this bundle stale on 2026-12-31 by design.
-- **Where this repo should live on GitHub** (new repo under `spmuse`?
-  propose as `usecases/fibo/` upstream? — the folder does not exist yet
-  upstream, first-mover advantage per the research report).
 - **Whether to expand beyond one module** — e.g. the rest of FND, or a
   demoable domain such as LOAN or SEC — and whether to add SHACL
   validation (`pyshacl`) and a human steward verification step.
