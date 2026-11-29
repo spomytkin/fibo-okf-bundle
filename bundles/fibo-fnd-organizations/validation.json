@@ -1,0 +1,71 @@
+{
+  "bundle": "fibo-fnd-organizations",
+  "checks": {
+    "okf_runtime": {
+      "commands": {
+        "bundle-info": {
+          "command": "okf_runtime.cli --root fibo-fnd-organizations --cache-dir /tmp/okf-cache-k61qkwmr bundle-info",
+          "exit_code": 0,
+          "output": {
+            "description": "FIBO FND Organizations — FormalOrganizations module compiled from OWL to OKF: classes, subclass relations and restrictions.",
+            "license": "MIT",
+            "okf_version": "0.3",
+            "stale_after": "2026-12-31",
+            "title": "FIBO FND Organizations — FormalOrganizations",
+            "x-fibo-module": "FND/Organizations/FormalOrganizations",
+            "x-fibo-release": "2026Q3",
+            "x-fibo-release-commit": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890",
+            "x-fibo-release-tag": "master_2026Q3",
+            "x-fibo-source-files": "FormalOrganizations.rdf, MetadataFNDOrganizations.rdf"
+          }
+        },
+        "conformance": {
+          "command": "okf_runtime.cli --root fibo-fnd-organizations --cache-dir /tmp/okf-cache-k61qkwmr conformance",
+          "exit_code": 0,
+          "output": {
+            "conformant": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "lint-links": {
+          "command": "okf_runtime.cli --root fibo-fnd-organizations --cache-dir /tmp/okf-cache-k61qkwmr lint-links",
+          "exit_code": 0,
+          "output": []
+        },
+        "trust": {
+          "command": "okf_runtime.cli --root fibo-fnd-organizations --cache-dir /tmp/okf-cache-k61qkwmr trust",
+          "exit_code": 0,
+          "output": {
+            "concept_count": 4,
+            "okf_version": "0.3",
+            "stale_count": 0,
+            "status": {
+              "stable": 4
+            },
+            "trust_tiers": {
+              "machine-confirmed": 4
+            }
+          }
+        }
+      },
+      "tool": "OKF Runtime @ 27632632d216536932b6eaf8baa5a5b7b97fb198"
+    },
+    "okf_schema": {
+      "exit_code": 0,
+      "output": "fibo-fnd-organizations/employee.md\n\nfibo-fnd-organizations/employer.md\n\nfibo-fnd-organizations/employment.md\n\nfibo-fnd-organizations/group.md\n\nBundle is conformant (4 warning(s)).\n  WARNING [W7] File 'fibo-fnd-organizations/employee.md' has block-style lists in frontmatter. Use inline notation (e.g. 'tags: [a, b]') to keep frontmatter compact. Run 'okf-schema lint --path <bundle>' to auto-fix.\n  WARNING [W7] File 'fibo-fnd-organizations/employer.md' has block-style lists in frontmatter. Use inline notation (e.g. 'tags: [a, b]') to keep frontmatter compact. Run 'okf-schema lint --path <bundle>' to auto-fix.\n  WARNING [W7] File 'fibo-fnd-organizations/employment.md' has block-style lists in frontmatter. Use inline notation (e.g. 'tags: [a, b]') to keep frontmatter compact. Run 'okf-schema lint --path <bundle>' to auto-fix.\n  WARNING [W7] File 'fibo-fnd-organizations/group.md' has block-style lists in frontmatter. Use inline notation (e.g. 'tags: [a, b]') to keep frontmatter compact. Run 'okf-schema lint --path <bundle>' to auto-fix.",
+      "tool": "okf-schema"
+    },
+    "validate_py": {
+      "errors": 0,
+      "exit_code": 0,
+      "info": 0,
+      "tool": "okf-generate validate.py (open-knowledge-format/open-knowledge-format@527e81a (okf-generate 0.1.0))",
+      "verdict": "{\n  \"bundle\": \"fibo-fnd-organizations\",\n  \"okf_version\": \"0.3\",\n  \"files_checked\": 6,\n  \"errors\": 0,\n  \"warnings\": 0,\n  \"info\": 0,\n  \"findings\": []\n}",
+      "warnings": 0
+    }
+  },
+  "failures": [],
+  "generated_at": "2026-11-29T04:07:21Z",
+  "verdict": "pass"
+}

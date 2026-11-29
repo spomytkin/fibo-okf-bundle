@@ -1,9 +1,9 @@
 ---
 okf_version: "0.3"
-title: "FIBO FND Organizations (FormalOrganizations)"
-description: "FIBO Foundations Organizations module (FormalOrganizations ontology) compiled from OWL to OKF: classes, subclass relations and restrictions for employment by formal organizations."
+title: "FIBO FND Organizations — FormalOrganizations"
+description: "FIBO FND Organizations — FormalOrganizations module compiled from OWL to OKF: classes, subclass relations and restrictions."
 license: "MIT"
-fibo_release: "2026Q3"
+x-fibo-release: "2026Q3"
 x-fibo-release-commit: "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
 x-fibo-release-tag: "master_2026Q3"
 x-fibo-module: "FND/Organizations/FormalOrganizations"
@@ -13,7 +13,7 @@ stale_after: "2026-12-31"
 
 # FIBO FND Organizations — FormalOrganizations
 
-An OKF v0.3 bundle compiled from the Financial Industry Business Ontology (FIBO), Foundations (FND) / Organizations module, FormalOrganizations ontology.
+An OKF v0.3 bundle compiled from the Financial Industry Business Ontology (FIBO), FND / Organizations module, FormalOrganizations ontology.
 
 - Pinned FIBO release: **2026Q3** (tag `master_2026Q3`, commit `2d73435a4419b66b7c9f44cb9763e35fe8ac7890`).
 - `stale_after` is the next quarterly FIBO release (2026-12-31, quarter-end 2026Q4) — assumption: FIBO publishes Production releases at quarter-end, so the next release after 2026Q3 lands at the end of 2026Q4. Re-run the compiler against the new release when it ships.

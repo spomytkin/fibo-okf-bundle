@@ -123,3 +123,41 @@ One of my own commands was mistyped, not a tool failure:
   this output.
 - No runtime or upstream-validator bugs were found; nothing was fixed.
   Nothing was published or pushed.
+
+## 2026-11-29 — restructure to the submodule model + 0.3 rebuild
+
+**What changed and why.** The repo was reworked to the final arrangement
+Sergey approved: generated bundles + provenance + validation results +
+the pinned runtime skill; no converter submodule (a consuming agent does
+not need the converter or a FIBO checkout to read a prebuilt bundle —
+those stay in the converter repo). The canonical converter is the new
+`fibo-okf-compiler` in spomytkin/fibo-okf-converter (0.2.0), not `owl2okf`
+in the spomytkin/fibo-okf fork (OKF 0.2, not rewritten).
+
+**Converter 0.2.0** (converter repo, commits `74a8f5e`, `00e0191`,
+`849f940`): per-concept `okf_version` removed and `fibo_release`
+renamed to `x-fibo-release` — upstream `validate.py` now reports 0
+errors / 0 warnings / 0 info (was 4 infos). `provenance.json` added per
+bundle (source repo URL + actual git revision, per-file SHA-256,
+compiler version + script digest, dependency versions). Module strings
+generalized from `--domain`/`--module`. `scripts/build_bundle.py` is the
+repeatable producer build (compiler + validator + runtime + okf-schema,
+`validation.json` in-bundle). `tests/test_fibo_to_okf.py`: 7 tests,
+0 failures.
+
+**Bundle regenerated** with the 0.2.0 compiler from FIBO 2026Q3
+(`master_2026Q3`, `2d73435a4419b66b7c9f44cb9763e35fe8ac7890`):
+4 concepts, `validate.py` 0/0/0, runtime `conformance: true`, trust 4
+machine-confirmed / 0 stale, `lint-links` clean, `okf-schema`
+conformant (4 W7 block-style-list warnings, valid OKF, left as-is).
+`provenance.json` and `validation.json` are committed in the bundle.
+
+**Runtime skill as a submodule.** `skills/okf-runtime/` (the local
+hand-copied skill: SKILL.md, skill.yaml, config.yaml, scripts/okf_run.py)
+was replaced by a git submodule of spomytkin/OKF-Runtime pinned to the
+`codex/okf-v0.3-consumer` head `3988729` (PR #7 + PR #8 merged). The
+runtime repo's root `SKILL.md` is the canonical portable skill; the
+runtime code lives in the same submodule. `skills/okf-generate` and
+`skills/okf-consume` stay verbatim upstream copies.
+
+**Fresh-clone verification** (see §2026-11-29-fresh-clone below).

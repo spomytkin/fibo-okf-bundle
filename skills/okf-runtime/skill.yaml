@@ -1,5 +1,0 @@
-name: "okf-runtime"
-title: "OKF Runtime"
-description: "Run the OKF Runtime (Python, zero deps) against an Open Knowledge Format bundle: discover, catalog, query, show, graph, trust, lint-links, compose, and v0.3 conformance validation, with trust tiers, freshness and attestation reported per the v0.3 spec vocabulary."
-category: "productivity"
-include_in_prompt: false

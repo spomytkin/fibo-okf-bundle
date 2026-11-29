@@ -1,0 +1,53 @@
+{
+  "bundle_format": "OKF",
+  "bundle_name": "fibo-fnd-organizations",
+  "compiler": {
+    "dependencies": {
+      "rdflib": "7.6.0"
+    },
+    "name": "fibo-okf-compiler",
+    "python_version": "3.12.3",
+    "script_sha256": "b7d9a0f1ab3bfbd8b46cfe875b824df49137b9bc316f92cf57293cca60d68ce4",
+    "version": "0.2.0"
+  },
+  "generated_at": "2026-11-29T04:07:21Z",
+  "okf_version": "0.3",
+  "source": {
+    "fibo_release": "2026Q3",
+    "git_revision": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890",
+    "imports": [
+      "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/",
+      "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/",
+      "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/",
+      "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/",
+      "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+      "https://www.omg.org/spec/Commons/Collections/",
+      "https://www.omg.org/spec/Commons/Designators/",
+      "https://www.omg.org/spec/Commons/Organizations/",
+      "https://www.omg.org/spec/Commons/PartiesAndSituations/",
+      "https://www.omg.org/spec/Commons/RolesAndCompositions/",
+      "https://www.omg.org/spec/Commons/TextDatatype/"
+    ],
+    "module": "FND/Organizations/FormalOrganizations",
+    "module_iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations",
+    "source_files": [
+      {
+        "format": "RDF/XML",
+        "path": "FormalOrganizations.rdf",
+        "sha256": "096aa689714365c74308e35f71e0e1ccf8696e807fcee62885a568e6b018f961"
+      },
+      {
+        "format": "RDF/XML",
+        "path": "MetadataFNDOrganizations.rdf",
+        "sha256": "d56437154a6c90071ae7ee455f864aaf252dafa8c17ede1a0bbde678a5305a96"
+      }
+    ],
+    "source_repo": "https://github.com/edmcouncil/fibo.git"
+  },
+  "stale_after": "2026-12-31",
+  "statistics": {
+    "entities_projected": 4,
+    "entities_skipped_external": 2,
+    "triples": 172
+  }
+}

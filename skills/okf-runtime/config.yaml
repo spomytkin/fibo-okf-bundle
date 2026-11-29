@@ -1,7 +1,0 @@
-# OKF Runtime — local checkouts
-# Edit the paths when the clones move; the helper reads them, and --runtime
-# also accepts an explicit checkout path. No bundle path is stored here:
-# pass --bundle on every run.
-
-runtime_main: ~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime
-runtime_musework: ~/workspace/goals/grow-okf-runtime-adoption/hidden_files/okf-runtime-musework

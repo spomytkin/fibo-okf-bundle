@@ -12,15 +12,14 @@ sources:
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations"
     title: "FIBO FND Organizations — FormalOrganizations (2026Q3)"
 generated:
-  by: "fibo-okf-compiler/0.1.0"
-  at: "2026-11-28T20:58:58Z"
+  by: "fibo-okf-compiler/0.2.0"
+  at: "2026-11-29T04:07:21Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-11-28T20:58:58Z"
+    at: "2026-11-29T04:07:21Z"
 status: stable
 stale_after: "2026-12-31"
-okf_version: "0.3"
-fibo_release: "2026Q3"
+x-fibo-release: "2026Q3"
 x-fibo-release-commit: "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
 x-fibo-mapping-state: exact
 x-fibo-subclass-of:
