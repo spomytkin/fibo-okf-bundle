@@ -160,4 +160,12 @@ runtime repo's root `SKILL.md` is the canonical portable skill; the
 runtime code lives in the same submodule. `skills/okf-generate` and
 `skills/okf-consume` stay verbatim upstream copies.
 
-**Fresh-clone verification** (see §2026-11-29-fresh-clone below).
+**Fresh-clone verification (2026-11-29).** `git clone --recursive`
+of the restructured repo into /tmp, then from the fresh clone:
+submodule `skills/okf-runtime` present at `3988729`; upstream
+`validate.py` on the bundle: 6 files, 0 errors / 0 warnings / 0 info,
+conformant; runtime (from the submodule) `bundle-info` reads the bundle,
+`conformance: true`, trust 4 stable / 0 stale, `lint-links` clean,
+`graph employee --depth 2` returns the employment-cluster edges;
+`okf-schema` conformant (4 W7 block-style-list warnings, valid OKF,
+left as-is). All checks pass from a fresh recursive clone.
