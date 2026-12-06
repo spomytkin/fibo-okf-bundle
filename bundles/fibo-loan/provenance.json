@@ -1,0 +1,113 @@
+{
+  "bundle_format": "OKF",
+  "bundle_name": "fibo-loan",
+  "compiler": {
+    "dependencies": {
+      "rdflib": "7.6.0"
+    },
+    "name": "fibo-okf-compiler",
+    "python_version": "3.12.3",
+    "script_sha256": "b7d9a0f1ab3bfbd8b46cfe875b824df49137b9bc316f92cf57293cca60d68ce4",
+    "version": "0.2.0"
+  },
+  "generated_at": "2026-12-06T12:00:00Z",
+  "okf_version": "0.3",
+  "source": {
+    "fibo_release": "master-2026-12-06",
+    "git_revision": "33a92cd34285d532c158da97bb42add089f135d3",
+    "ontologies_excluded": {
+      "LoanApplications": "gate fail: 5 classes without skos:definition/rdfs:comment",
+      "LoanEvents": "gate fail: 4 classes without skos:definition/rdfs:comment",
+      "LoanProducts": "gate fail: 12 classes without skos:definition/rdfs:comment",
+      "Loans": "gate fail: 1 problem — SecuredLoan subclass is owl:unionOf; compiler only handles direct owl:Restriction (compiler limitation, class itself has label+definition)",
+      "LoansRegulatory": "gate fail: 7 classes without skos:definition/rdfs:comment",
+      "MortgageOrigination": "gate fail: 1 class (GovernmentSponsoredLoan) without skos:definition/rdfs:comment"
+    },
+    "ontologies_included": [
+      "CardAccounts",
+      "CommercialLoans",
+      "ConstructionLoans",
+      "ConsumerLoans",
+      "GreenLoans",
+      "HomeMortgageDisclosureActCoveredMortgages",
+      "MarineFinance",
+      "Mortgages",
+      "StudentLoans"
+    ],
+    "source_files": [
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "CardAccounts",
+        "path": "LOAN/LoansSpecific/CardAccounts.rdf",
+        "sha256": "09de725fc7569dfcbde5e5bbf024727bb7db6380ef9d22206bea153994c71938"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "CommercialLoans",
+        "path": "LOAN/LoansSpecific/CommercialLoans.rdf",
+        "sha256": "f1368c816d6ba3e7a5b4d6e94fd76bd66df314ebe741adb7eecfc5ebbc0bcb52"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "RealEstateLoans",
+        "ontology": "ConstructionLoans",
+        "path": "LOAN/RealEstateLoans/ConstructionLoans.rdf",
+        "sha256": "e74051751d6b3f53d4fd200ba735b2c08d6b191d03c406246cce97093df2ec4f"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "ConsumerLoans",
+        "path": "LOAN/LoansSpecific/ConsumerLoans.rdf",
+        "sha256": "ed1bc2753636b9797e2b329147b236d69f20e0e7aa34cae2db7716a8892a9460"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "GreenLoans",
+        "path": "LOAN/LoansSpecific/GreenLoans.rdf",
+        "sha256": "510fa81ba4e12ce737e8b81c9bc43b61cf33cda44d0cbc7fac588bfd3e6e254a"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "RealEstateLoans",
+        "ontology": "HomeMortgageDisclosureActCoveredMortgages",
+        "path": "LOAN/RealEstateLoans/HomeMortgageDisclosureActCoveredMortgages.rdf",
+        "sha256": "ebf2e21857e3e4fca2d3b11b26057a45c1e54caf6486864c0296d3007214e15a"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "MarineFinance",
+        "path": "LOAN/LoansSpecific/MarineFinance.rdf",
+        "sha256": "f95a470fc34641bfbb2831094042a03321f2b60a5791dd6985ed5ef3702346cc"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "RealEstateLoans",
+        "ontology": "Mortgages",
+        "path": "LOAN/RealEstateLoans/Mortgages.rdf",
+        "sha256": "4d40e80c9add98aee948d11fd06f84f26f5bea2f228619b05adea1073bfa9634"
+      },
+      {
+        "format": "RDF/XML",
+        "module": "LoansSpecific",
+        "ontology": "StudentLoans",
+        "path": "LOAN/LoansSpecific/StudentLoans.rdf",
+        "sha256": "2e988d8c097169157129178fe629acf566582bdb86b1cca02980abc08f3ae38d"
+      }
+    ],
+    "source_repo": "https://github.com/edmcouncil/fibo",
+    "staging": "one .rdf file per directory; compiler run once per ontology (compiler emits one ontology per invocation); outputs merged flat into this bundle"
+  },
+  "stale_after": "2027-03-31",
+  "statistics": {
+    "entities_projected": 78,
+    "entities_skipped_external": 4,
+    "ontologies_excluded": 6,
+    "ontologies_included": 9,
+    "triples": 1345
+  }
+}
