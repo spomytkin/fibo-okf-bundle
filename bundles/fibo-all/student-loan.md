@@ -1,0 +1,52 @@
+---
+type: "Ontology Class"
+title: "student loan"
+description: "loan provided for the purposes of education, allowing students and parents/guardians to borrow money for college"
+resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/StudentLoans/StudentLoan"
+tags:
+  - "fibo"
+  - "loan"
+  - "studentloans"
+sources:
+  - id: "fibo-master-2026-12-06"
+    resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/StudentLoans"
+    title: "FIBO LOAN StudentLoans — StudentLoans (master-2026-12-06)"
+generated:
+  by: "fibo-okf-compiler/0.2.0"
+  at: "2026-12-06T12:00:00Z"
+verified:
+  - by: process:owl-consistency-check
+    at: "2026-12-06T12:00:00Z"
+status: stable
+stale_after: "2027-03-31"
+x-fibo-release: "master-2026-12-06"
+x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
+x-fibo-mapping-state: exact
+x-fibo-subclass-of:
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan"
+x-fibo-restrictions:
+  - "hasBorrower some N41a911c0e59a4b09a768cf0249272a1f"
+x-fibo-imports:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/"
+  - "https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+  - "https://www.omg.org/spec/Commons/RolesAndCompositions/"
+---
+
+loan provided for the purposes of education, allowing students and parents/guardians to borrow money for college
+
+Student loans may include loans for graduate and professional education. Student loans may be obtained from government institutions, from private sources such as a bank or financial institution, or from other organizations.
+
+## FIBO relations
+
+Subclass of:
+
+- [https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan](https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan)
+
+Restrictions:
+
+- hasBorrower some N41a911c0e59a4b09a768cf0249272a1f
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.

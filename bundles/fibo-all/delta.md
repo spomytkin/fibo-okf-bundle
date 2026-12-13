@@ -1,0 +1,51 @@
+---
+type: "Ontology Class"
+title: "delta"
+description: "First derivative of option value with respect to theoretical price is a delta (or on a position)."
+resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/Delta"
+tags:
+  - "fibo"
+  - "md"
+  - "etoptionstemporal"
+sources:
+  - id: "fibo-master-2026-12-06"
+    resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal"
+    title: "FIBO MD ETOptionsTemporal — ETOptionsTemporal (master-2026-12-06)"
+generated:
+  by: "fibo-okf-compiler/0.2.0"
+  at: "2026-12-06T12:00:00Z"
+verified:
+  - by: process:owl-consistency-check
+    at: "2026-12-06T12:00:00Z"
+status: stable
+stale_after: "2027-03-31"
+x-fibo-release: "master-2026-12-06"
+x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
+x-fibo-mapping-state: exact
+x-fibo-subclass-of:
+  - "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/OptionsGreek"
+x-fibo-restrictions: []
+x-fibo-imports:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/"
+  - "https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+  - "https://www.omg.org/spec/Commons/Documents/"
+---
+
+First derivative of option value with respect to theoretical price is a delta (or on a position). Theoretical price
+
+Delta tells you what options to buy to get the equivalent price sensitivity to the underlying. How many at that price to get that hedge. So for example an at the money option has a delta of 50. Units
+
+## FIBO relations
+
+Subclass of:
+
+- [OptionsGreek](options-greek.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.

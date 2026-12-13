@@ -1,0 +1,74 @@
+{
+  "bundle": "fibo-all",
+  "checks": {
+    "okf_runtime": {
+      "commands": {
+        "bundle-info": {
+          "command": "okf_runtime.cli --root fibo-all --cache-dir /tmp/okf-cache-p7e5nxwi bundle-info",
+          "exit_code": 0,
+          "output": {
+            "description": "FIBO compiled from OWL to OKF: classes, subclass relations and restrictions. All 296 ontologies attempted; those failing the OWL consistency gate are listed as excluded (see index body).",
+            "license": "MIT",
+            "okf_version": "0.3",
+            "stale_after": "2027-03-31",
+            "title": "FIBO — all ontologies (master-2026-12-06)",
+            "x-fibo-release": "master-2026-12-06",
+            "x-fibo-release-commit": "33a92cd34285d532c158da97bb42add089f135d3"
+          }
+        },
+        "conformance": {
+          "command": "okf_runtime.cli --root fibo-all --cache-dir /tmp/okf-cache-p7e5nxwi conformance",
+          "exit_code": 0,
+          "output": {
+            "conformant": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "lint-links": {
+          "command": "okf_runtime.cli --root fibo-all --cache-dir /tmp/okf-cache-p7e5nxwi lint-links",
+          "exit_code": 0,
+          "output": [
+            {
+              "id": "referent",
+              "level": "info",
+              "type": "orphan"
+            }
+          ]
+        },
+        "trust": {
+          "command": "okf_runtime.cli --root fibo-all --cache-dir /tmp/okf-cache-p7e5nxwi trust",
+          "exit_code": 0,
+          "output": {
+            "concept_count": 1370,
+            "okf_version": "0.3",
+            "stale_count": 0,
+            "status": {
+              "stable": 1370
+            },
+            "trust_tiers": {
+              "machine-confirmed": 1370
+            }
+          }
+        }
+      },
+      "tool": "OKF Runtime @ 27632632d216536932b6eaf8baa5a5b7b97fb198"
+    },
+    "okf_schema": {
+      "exit_code": 0,
+      "output": "fibo-all/a-c-t-u-s-business-day-convention.md\n\nfibo-all/a-c-t-u-s-calendar-code.md\n\nfibo-all/a-c-t-u-s-contract-role-classifier.md\n\nfibo-all/a-c-t-u-s-contract-term-group.md\n\nfibo-all/a-c-t-u-s-contract-term.md\n\nfibo-all/a-c-t-u-s-contract-type.md\n\nfibo-all/a-p-i-first-market-data-provider.md\n\nfibo-all/absolute-prepayment-rate.md\n\nfibo-all/account-change-notification-obligation.md\n\nfibo-all/accounting-framework.md\n\nfibo-all/action-classification-scheme.md\n\nfibo-all/action-classifier.md\n\nfibo-all/action-group.md\n\nfibo-all/action-status.md\n\nfibo-all/action.md\n\nfibo-all/ad-hoc-schedule-entry.md\n\nfibo-all/ad-hoc-schedul",
+      "tool": "okf-schema"
+    },
+    "validate_py": {
+      "errors": 0,
+      "exit_code": 0,
+      "info": 0,
+      "tool": "okf-generate validate.py (open-knowledge-format/open-knowledge-format@527e81a, okf-generate 0.1.0)",
+      "verdict": "{\n  \"bundle\": \"fibo-all\",\n  \"okf_version\": \"0.3\",\n  \"files_checked\": 1371,\n  \"errors\": 0,\n  \"warnings\": 0,\n  \"info\": 0,\n  \"findings\": []\n}",
+      "warnings": 0
+    }
+  },
+  "failures": [],
+  "generated_at": "2026-12-06T12:00:00Z",
+  "verdict": "pass"
+}

@@ -17,9 +17,10 @@ three-repo split:
   the generic runtime and the canonical portable skill.
 
 A consuming agent does not need the converter or a FIBO checkout merely
-to read a prebuilt bundle, so neither is in this repo. For four concepts,
-committing generated Markdown is entirely reasonable; downloadable release
-artifacts can come later if bundles grow large.
+to read a prebuilt bundle, so neither is in this repo. Committing
+generated Markdown is entirely reasonable at this scale (the largest
+bundle is ~6 MB); downloadable release artifacts can come later if
+bundles grow large.
 
 ## Layout
 
@@ -37,12 +38,17 @@ fibo-okf-bundle/
 │   └── okf-runtime/             # OKF-Runtime as a git submodule (the
 │                                #   canonical portable skill + runtime code)
 └── bundles/
-    └── fibo-fnd-organizations/  # the converted bundle (4 concepts)
-        ├── index.md  log.md
-        ├── employee.md  employer.md  employment.md  group.md
-        ├── provenance.json      # source repo + revision, source hashes,
-        │                        #   compiler version + digest, dependencies
-        └── validation.json      # validator + runtime + okf-schema results
+    ├── fibo-fnd-organizations/  # Organizations module bundle (4 concepts)
+    │   ├── index.md  log.md
+    │   ├── employee.md  employer.md  employment.md  group.md
+    │   ├── provenance.json      # source repo + revision, source hashes,
+    │   │                        #   compiler version + digest, dependencies
+    │   └── validation.json      # validator + runtime + okf-schema results
+    └── fibo-all/                # whole-FIBO bundle (1,370 concepts)
+        ├── index.md  log.md     # manifest (coverage + excluded list), log
+        ├── <concept>.md × 1370  # one file per class, flat
+        ├── provenance.json
+        └── validation.json
 ```
 
 The `skills/okf-generate` and `skills/okf-consume` folders are verbatim
@@ -82,6 +88,54 @@ machine-confirmed via `process:owl-consistency-check` (parse +
 label/definition/restriction checks, no OWL reasoner run). See
 `provenance.json` for the audit trail and `validation.json` for the
 validation results.
+
+## The fibo-all bundle
+
+`bundles/fibo-all/` — the whole FIBO repository compiled to OKF v0.3:
+**1,370 concepts**, one flat `.md` file per class, plus root `index.md`
+and `log.md`, `provenance.json`, and `validation.json`
+(1,374 files, ~6.4 MB).
+
+| Item | Pin |
+|---|---|
+| FIBO source | master commit `33a92cd34285` (2026-10-27), pinned as `master-2026-12-06` |
+| Compiler | `fibo-okf-compiler/0.2.0`, one staged run per ontology (296 attempted) |
+| Generated | 2026-12-06; `index-concept.md` restored 2026-12-12 (see below) |
+| `stale_after` | `2027-03-31` (next quarterly FIBO release) |
+
+**Coverage, honestly.** The compiler's consistency gate is
+all-or-nothing per ontology: **238 of 296 ontologies** pass, so the
+bundle holds **1,370 of FIBO's 3,038 classes** — classes only, no
+reference-data individuals, and properties are folded into class files
+(restrictions, typed relation fields) rather than emitted as concepts.
+The 58 excluded ontologies and their gate failures are listed in the
+bundle `index.md`. Consequences an agent will feel: some cross-domain
+chains break early (e.g. Loan, Borrower, Lender, Party, RealProperty,
+SecurityAgreement, and CreditAgreement are in excluded ontologies),
+property domain/range questions are not directly answerable, and some
+restriction fillers are opaque blank-node IDs. Counts from this bundle
+are counts *of the bundle*, not of FIBO.
+
+**Index collision fix.** FND defines a class literally named `Index`,
+which maps to `index.md` — the bundle manifest filename. The first
+build silently lost it (1,369 concepts); the converter now reserves
+`index`/`log` and emits `index-concept.md`/`log-concept.md`, and this
+bundle includes the restored concept (1,370).
+
+**Trust and validation.** No human steward has verified this bundle;
+all 1,370 concepts are machine-confirmed via
+`process:owl-consistency-check`, `status: stable`, none stale.
+Verified 2026-12-12: upstream `validate.py` 0 errors / 0 warnings /
+0 info, runtime `conformance` clean, `lint-links` reports only one
+pre-existing orphan info. In a 29-question grounded test (intra-area,
+multi-hop cross-domain, and bundle-boundary questions) agents using
+the runtime skill answered all questions correctly, declaring the
+bundle boundary instead of inventing content where coverage ends.
+
+A higher-coverage build is under consideration (per-class tiered
+emission instead of the per-ontology gate, structural restriction
+rendering, property concepts); if it lands, it will supersede this
+bundle.
 
 ## Consuming agent: use the pinned bundle + runtime skill
 
@@ -143,9 +197,11 @@ regenerate.
 - **Which FIBO release to pin for real.** `2026Q3` is the latest tagged
   quarterly release available; the next release (2026Q4) will make this
   bundle stale on 2026-12-31 by design.
-- **Whether to expand beyond one module** — e.g. the rest of FND, or a
-  demoable domain such as LOAN or SEC — and whether to add SHACL
-  validation (`pyshacl`) and a human steward verification step.
+- **Coverage of the whole-FIBO bundle.** `fibo-all` now exists, but the
+  per-ontology gate leaves 55% of FIBO's classes out. Whether to move
+  to per-class tiered emission (emit everything, mark under-annotated
+  classes unverified), add property concepts, and add SHACL validation
+  (`pyshacl`) and a human steward verification step is still open.
 - **Mapping state:** recorded per concept as `x-fibo-mapping-state:
   exact` (all four classes map exactly). The design's other states
   (`close` / `extension` / `unmapped` / `rejected`) are unused so far.

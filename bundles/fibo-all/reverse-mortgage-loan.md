@@ -1,0 +1,55 @@
+---
+type: "Ontology Class"
+title: "reverse mortgage loan"
+description: "loan secured by real estate that pays money to the borrower against a set principal limit based on the value of existing equity in the underlying collateral"
+resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/Mortgages/ReverseMortgageLoan"
+tags:
+  - "fibo"
+  - "loan"
+  - "mortgages"
+sources:
+  - id: "fibo-master-2026-12-06"
+    resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/Mortgages"
+    title: "FIBO LOAN Mortgages — Mortgages (master-2026-12-06)"
+generated:
+  by: "fibo-okf-compiler/0.2.0"
+  at: "2026-12-06T12:00:00Z"
+verified:
+  - by: process:owl-consistency-check
+    at: "2026-12-06T12:00:00Z"
+status: stable
+stale_after: "2027-03-31"
+x-fibo-release: "master-2026-12-06"
+x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
+x-fibo-mapping-state: exact
+x-fibo-subclass-of:
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/Mortgages/LoanSecuredByRealEstate"
+x-fibo-restrictions:
+  - "hasCreditLimit some MonetaryAmount"
+x-fibo-imports:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/RealProperty/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/"
+  - "https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+  - "https://www.omg.org/spec/Commons/Documents/"
+---
+
+loan secured by real estate that pays money to the borrower against a set principal limit based on the value of existing equity in the underlying collateral
+
+The interest accrued is added to the principal balance.
+
+## FIBO relations
+
+Subclass of:
+
+- [LoanSecuredByRealEstate](loan-secured-by-real-estate.md)
+
+Restrictions:
+
+- hasCreditLimit some MonetaryAmount
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
