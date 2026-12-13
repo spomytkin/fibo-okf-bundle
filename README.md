@@ -26,6 +26,9 @@ artifacts can come later if bundles grow large.
 ```
 fibo-okf-bundle/
 ├── README.md
+├── LICENSE                      # MIT License for original work
+├── LICENSE-APACHE               # Apache-2.0 text for vendored upstream skills
+├── NOTICE                       # attribution for vendored upstream skills
 ├── VERIFICATION.md              # verification log (commands + output)
 ├── .gitmodules                  # submodule pins (see below)
 ├── skills/
@@ -152,3 +155,17 @@ regenerate.
   bundle. The converter repo's `fibo-okf-compiler` is the newer
   Organizations-focused implementation emitting OKF 0.3; its provenance
   recording follows the `owl2okf` pattern.
+
+## License
+
+The original work in this repository — including the generated bundle
+content and documentation — is licensed under the MIT License; see
+[LICENSE](LICENSE). This matches the `license: "MIT"` declaration in the
+bundle metadata.
+
+The vendored upstream skills in `skills/okf-generate/` and
+`skills/okf-consume/` are licensed under the Apache License, Version 2.0.
+They were copied verbatim and are unmodified; see [NOTICE](NOTICE) for
+attribution and provenance and [LICENSE-APACHE](LICENSE-APACHE) for the full
+license text. The `skills/okf-runtime/` git submodule is a separate
+repository and remains governed by its own MIT License.
