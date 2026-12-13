@@ -1,5 +1,9 @@
 # FIBO → OKF Bundle Repo
 
+[![CI](https://github.com/spomytkin/fibo-okf-bundle/actions/workflows/ci.yml/badge.svg)](https://github.com/spomytkin/fibo-okf-bundle/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![OKF v0.3](https://img.shields.io/badge/OKF-v0.3-green.svg)](https://github.com/open-knowledge-format/open-knowledge-format)
+
 Generated knowledge from the Financial Industry Business Ontology (FIBO),
 compiled to Open Knowledge Format (OKF) v0.3 bundles that agents can read.
 This repo holds the generated bundles, their provenance, and their
