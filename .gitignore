@@ -1,0 +1,25 @@
+# OKF Runtime cache (created inside a bundle root by default;
+# CI redirects it to a temp dir, local runs may not)
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Test / coverage output
+.coverage
+htmlcov/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

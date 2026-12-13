@@ -1,0 +1,46 @@
+name: CI
+
+# Re-validate every bundle under bundles/ on each push and PR:
+# upstream validate.py (vendored in skills/okf-generate) plus OKF
+# Runtime conformance / trust / lint-links, and a stale_after
+# freshness warning. Bundles are discovered dynamically, so new
+# bundle directories are covered without editing this workflow.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-bundles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # OKF Runtime is not on PyPI yet, and the skills/okf-runtime
+      # submodule pin predates the v0.3 merge into runtime main, so
+      # install the runtime from git at a pinned commit for a
+      # deterministic gate. Bump the pin deliberately when adopting
+      # a newer runtime.
+      # PyYAML is required by the vendored upstream validate.py;
+      # the runtime itself is stdlib-only.
+      - name: Install OKF Runtime (pinned) and validator dependency
+        run: >-
+          pip install
+          "git+https://github.com/spomytkin/OKF-Runtime@c17827d5d2e72f06015a57ef61d1ce8077ee4249"
+          "pyyaml>=6"
+
+      - name: Validate bundles
+        run: python scripts/validate_bundles.py
