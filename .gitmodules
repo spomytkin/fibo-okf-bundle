@@ -1,4 +1,3 @@
 [submodule "skills/okf-runtime"]
 	path = skills/okf-runtime
 	url = https://github.com/spomytkin/OKF-Runtime.git
-	branch = codex/okf-v0.3-consumer
