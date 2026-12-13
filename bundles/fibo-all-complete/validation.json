@@ -1,0 +1,70 @@
+{
+  "bundle": "fibo-all-complete",
+  "checks": {
+    "okf_runtime": {
+      "commands": {
+        "bundle-info": {
+          "command": "okf --root bundles/fibo-all-complete --cache-dir <tmpdir> bundle-info",
+          "exit_code": 0,
+          "output": {
+            "description": "All FIBO classes and properties compiled from OWL to OKF with structural restriction rendering, per-class tiered emission and property concepts: 4245 concepts (3037 classes, 1208 properties), 3659 machine-confirmed, 586 unverified.",
+            "license": "MIT",
+            "okf_version": "0.3",
+            "stale_after": "2027-03-31",
+            "title": "FIBO \u2014 all ontologies, tiered + properties (master-2026-12-06)",
+            "x-fibo-release": "master-2026-12-06",
+            "x-fibo-release-commit": "33a92cd34285d532c158da97bb42add089f135d3"
+          }
+        },
+        "conformance": {
+          "command": "okf --root bundles/fibo-all-complete --cache-dir <tmpdir> conformance",
+          "exit_code": 0,
+          "output": {
+            "conformant": true,
+            "errors": [],
+            "warnings": []
+          }
+        },
+        "lint-links": {
+          "command": "okf --root bundles/fibo-all-complete --cache-dir <tmpdir> lint-links",
+          "exit_code": 0,
+          "output": {
+            "by_level_type": {
+              "info/orphan": 1273
+            },
+            "findings": 1273
+          }
+        },
+        "trust": {
+          "command": "okf --root bundles/fibo-all-complete --cache-dir <tmpdir> trust",
+          "exit_code": 0,
+          "output": {
+            "concept_count": 4245,
+            "okf_version": "0.3",
+            "stale_count": 0,
+            "status": {
+              "deprecated": 58,
+              "stable": 4187
+            },
+            "trust_tiers": {
+              "machine-confirmed": 3659,
+              "unverified": 586
+            }
+          }
+        }
+      },
+      "tool": "OKF Runtime @ c17827d5d2e72f06015a57ef61d1ce8077ee4249 (CI pin)"
+    },
+    "validate_py": {
+      "errors": 0,
+      "exit_code": 0,
+      "files_checked": 4247,
+      "info": 0,
+      "tool": "okf-generate validate.py --strict (open-knowledge-format/open-knowledge-format@527e81a, okf-generate 0.1.0)",
+      "warnings": 0
+    }
+  },
+  "failures": [],
+  "generated_at": "2026-12-13T12:00:00Z",
+  "verdict": "pass"
+}

@@ -1,0 +1,594 @@
+{
+  "bundle_format": "OKF",
+  "bundle_name": "fibo-all-complete",
+  "compiler": {
+    "dependencies": {
+      "rdflib": "7.6.0"
+    },
+    "include_properties": true,
+    "include_ungated": true,
+    "name": "fibo-okf-compiler",
+    "python_version": "3.12.3",
+    "script_sha256": "c7d5099f437c1f065ac0183148858ec118bcf056867709ed6dba2db9b70a59fa",
+    "ungated_mode": "all",
+    "version": "0.2.0"
+  },
+  "generated_at": "2026-12-13T12:00:00Z",
+  "okf_version": "0.3",
+  "source": {
+    "fibo_release": "master-2026-12-06",
+    "git_revision": "33a92cd34285d532c158da97bb42add089f135d3",
+    "ontologies": 296
+  },
+  "stale_after": "2027-03-31",
+  "statistics": {
+    "classes_defined_in_module": 3037,
+    "datatype_properties": 265,
+    "deduped_duplicates": [],
+    "deprecated": 40,
+    "entities_projected": 3037,
+    "failures": [],
+    "gate_reasons": {
+      "missing-definition": 586,
+      "missing-label": 58
+    },
+    "machine_confirmed": 2711,
+    "merged_by_type": {
+      "Ontology Class": {
+        "deprecated": 40,
+        "machine_confirmed": 2711,
+        "total": 3037,
+        "unverified": 326
+      },
+      "Ontology Property": {
+        "deprecated": 18,
+        "machine_confirmed": 948,
+        "total": 1208,
+        "unverified": 260
+      }
+    },
+    "merged_concepts": 4245,
+    "merged_tiers": {
+      "deprecated": 58,
+      "machine_confirmed": 3659,
+      "unverified": 586
+    },
+    "object_properties": 943,
+    "properties_defined_in_module": 1208,
+    "properties_deprecated": 18,
+    "properties_machine_confirmed": 948,
+    "properties_projected": 1208,
+    "properties_skipped_external": 9,
+    "properties_unverified": 260,
+    "slug_collisions": [
+      {
+        "filename": "be-legal-entities-board-agreement.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/BoardAgreement",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "board-agreement.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/BoardAgreement"
+      },
+      {
+        "filename": "be-legal-entities-joint-stock-company.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/JointStockCompany",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "joint-stock-company.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/JointStockCompany"
+      },
+      {
+        "filename": "be-legal-entities-privately-held-company.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PrivatelyHeldCompany",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "privately-held-company.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PrivatelyHeldCompany"
+      },
+      {
+        "filename": "be-legal-entities-publicly-held-company.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/PubliclyHeldCompany",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "publicly-held-company.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/PubliclyHeldCompany"
+      },
+      {
+        "filename": "be-legal-entities-registration-identifier-scheme.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifierScheme",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "registration-identifier-scheme.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifierScheme"
+      },
+      {
+        "filename": "be-legal-entities-registration-identifier.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/RegistrationIdentifier",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "registration-identifier.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/RegistrationIdentifier"
+      },
+      {
+        "filename": "be-legal-entities-religious-corporation.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/ReligiousCorporation",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "religious-corporation.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/ReligiousCorporation"
+      },
+      {
+        "filename": "properties/be-legal-entities-has-date-of-incorporation.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/hasDateOfIncorporation",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "properties/has-date-of-incorporation.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/hasDateOfIncorporation"
+      },
+      {
+        "filename": "properties/be-legal-entities-has-date-of-registration.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/hasDateOfRegistration",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "properties/has-date-of-registration.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/hasDateOfRegistration"
+      },
+      {
+        "filename": "properties/be-legal-entities-has-issued-capital.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/hasIssuedCapital",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "properties/has-issued-capital.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/hasIssuedCapital"
+      },
+      {
+        "filename": "properties/be-legal-entities-has-shares-authorized.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Corporations/Corporations/hasSharesAuthorized",
+        "ontology": "BE/LegalEntities/CorporateBodies.rdf",
+        "plain_filename": "properties/has-shares-authorized.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/hasSharesAuthorized"
+      },
+      {
+        "filename": "bp-securities-issuance-syndicate-member.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/SyndicateMember",
+        "ontology": "BP/SecuritiesIssuance/EquitiesIPOIssuance.rdf",
+        "plain_filename": "syndicate-member.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/EquitiesIPOIssuance/SyndicateMember"
+      },
+      {
+        "filename": "bp-securities-issuance-issuance-process-activity.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/DebtIssuance/IssuanceProcessActivity",
+        "ontology": "BP/SecuritiesIssuance/IssuanceProcess.rdf",
+        "plain_filename": "issuance-process-activity.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceProcess/IssuanceProcessActivity"
+      },
+      {
+        "filename": "bp-securities-issuance-trustee.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Trusts/Trusts/Trustee",
+        "ontology": "BP/SecuritiesIssuance/MuniIssuance.rdf",
+        "plain_filename": "trustee.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/Trustee"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-actual-closing-date.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceProcess/actualClosingDate",
+        "ontology": "BP/SecuritiesIssuance/MuniIssuance.rdf",
+        "plain_filename": "properties/actual-closing-date.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/actualClosingDate"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-advises.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/advises",
+        "ontology": "BP/SecuritiesIssuance/MuniIssuance.rdf",
+        "plain_filename": "properties/advises.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/advises"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-formal-award-date-and-time.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceProcess/formalAwardDateAndTime",
+        "ontology": "BP/SecuritiesIssuance/MuniIssuance.rdf",
+        "plain_filename": "properties/formal-award-date-and-time.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/formalAwardDateAndTime"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-has-trustee.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Trusts/Trusts/hasTrustee",
+        "ontology": "BP/SecuritiesIssuance/MuniIssuance.rdf",
+        "plain_filename": "properties/has-trustee.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/hasTrustee"
+      },
+      {
+        "filename": "bp-securities-issuance-allocate-primary-identifier.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/AllocatePrimaryIdentifier",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "allocate-primary-identifier.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/AllocatePrimaryIdentifier"
+      },
+      {
+        "filename": "bp-securities-issuance-draw-up-offering-memorandum.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/DrawUpOfferingMemorandum",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "draw-up-offering-memorandum.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/DrawUpOfferingMemorandum"
+      },
+      {
+        "filename": "bp-securities-issuance-finalize-pool-content.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/FinalizePoolContent",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "finalize-pool-content.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/FinalizePoolContent"
+      },
+      {
+        "filename": "bp-securities-issuance-finalize-prospectus.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/FinalizeProspectus",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "finalize-prospectus.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/FinalizeProspectus"
+      },
+      {
+        "filename": "bp-securities-issuance-identify-conforming-mortgage.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/IdentifyConformingMortgage",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "identify-conforming-mortgage.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/IdentifyConformingMortgage"
+      },
+      {
+        "filename": "bp-securities-issuance-identify-underwriter.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/IdentifyUnderwriter",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "identify-underwriter.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/IdentifyUnderwriter"
+      },
+      {
+        "filename": "bp-securities-issuance-investor.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/Investor",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "investor.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/Investor"
+      },
+      {
+        "filename": "bp-securities-issuance-register-security.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/RegisterSecurity",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "register-security.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/RegisterSecurity"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-allocates-identifier.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/allocatesIdentifier",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/allocates-identifier.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/allocatesIdentifier"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-has-resource.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/hasResource",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/has-resource.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/hasResource"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-has-trustee-2.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BE/Trusts/Trusts/hasTrustee",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/has-trustee.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/hasTrustee"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-includes-details-about.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MBSIssuance/includesDetailsAbout",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/includes-details-about.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/includesDetailsAbout"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-is-assessment-of.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/isAssessmentOf",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/is-assessment-of.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/isAssessmentOf"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-is-defining-of.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/AgencyMBSIssuance/isDefiningOf",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/is-defining-of.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/isDefiningOf"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-refers-to.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/refersTo",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/refers-to.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/refersTo"
+      },
+      {
+        "filename": "properties/bp-securities-issuance-results-in.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/DebtIssuance/resultsIn",
+        "ontology": "BP/SecuritiesIssuance/PrivateLabelMBSIssuance.rdf",
+        "plain_filename": "properties/results-in.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/resultsIn"
+      },
+      {
+        "filename": "der-rate-derivatives-forward-rate-agreement.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/ForwardRateAgreement",
+        "ontology": "DER/RateDerivatives/RateDerivatives.rdf",
+        "plain_filename": "forward-rate-agreement.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/DER/RateDerivatives/RateDerivatives/ForwardRateAgreement"
+      },
+      {
+        "filename": "fbc-products-and-services-broker-dealer.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/BrokerDealer",
+        "ontology": "FBC/ProductsAndServices/FinancialProductsAndServices.rdf",
+        "plain_filename": "broker-dealer.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/BrokerDealer"
+      },
+      {
+        "filename": "fnd-accounting-triggering-event.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/DER/CreditDerivatives/CreditDefaultSwaps/TriggeringEvent",
+        "ontology": "FND/Accounting/CashFlows.rdf",
+        "plain_filename": "triggering-event.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CashFlows/TriggeringEvent"
+      },
+      {
+        "filename": "fnd-agreements-obligor.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/Obligor",
+        "ontology": "FND/Agreements/Agreements.rdf",
+        "plain_filename": "obligor.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/Obligor"
+      },
+      {
+        "filename": "properties/fnd-agreements-has-counterparty.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/hasCounterparty",
+        "ontology": "FND/Agreements/Contracts.rdf",
+        "plain_filename": "properties/has-counterparty.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasCounterparty"
+      },
+      {
+        "filename": "properties/fnd-agreements-has-principal-party.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/PrivateLabelMBSIssuance/hasPrincipalParty",
+        "ontology": "FND/Agreements/Contracts.rdf",
+        "plain_filename": "properties/has-principal-party.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/hasPrincipalParty"
+      },
+      {
+        "filename": "properties/fnd-arrangements-requests.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/requests",
+        "ontology": "FND/Arrangements/Reporting.rdf",
+        "plain_filename": "properties/requests.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Reporting/requests"
+      },
+      {
+        "filename": "fnd-ownership-and-control-capital-surplus.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/CapitalSurplus",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "capital-surplus.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/CapitalSurplus"
+      },
+      {
+        "filename": "fnd-ownership-and-control-earnings-before-interest-taxes-depreciation-amortization.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/EarningsBeforeInterestTaxesDepreciationAmortization",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "earnings-before-interest-taxes-depreciation-amortization.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/EarningsBeforeInterestTaxesDepreciationAmortization"
+      },
+      {
+        "filename": "fnd-ownership-and-control-financial-asset.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/FinancialAsset",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "financial-asset.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/FinancialAsset"
+      },
+      {
+        "filename": "fnd-ownership-and-control-holding.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Holding",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "holding.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Holding"
+      },
+      {
+        "filename": "fnd-ownership-and-control-income.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/Income",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "income.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Income"
+      },
+      {
+        "filename": "fnd-ownership-and-control-owners-equity.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/OwnersEquity",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "owners-equity.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/OwnersEquity"
+      },
+      {
+        "filename": "fnd-ownership-and-control-paid-in-capital.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PaidInCapital",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "paid-in-capital.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/PaidInCapital"
+      },
+      {
+        "filename": "fnd-ownership-and-control-physical-asset.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/PhysicalAsset",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "physical-asset.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/PhysicalAsset"
+      },
+      {
+        "filename": "fnd-ownership-and-control-retained-earnings.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/RetainedEarnings",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "retained-earnings.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/RetainedEarnings"
+      },
+      {
+        "filename": "fnd-ownership-and-control-shareholders-equity.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/AccountingEquity/ShareholdersEquity",
+        "ontology": "FND/OwnershipAndControl/Ownership.rdf",
+        "plain_filename": "shareholders-equity.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/ShareholdersEquity"
+      },
+      {
+        "filename": "properties/fnd-relations-produces.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/produces",
+        "ontology": "FND/Relations/Relations.rdf",
+        "plain_filename": "properties/produces.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/produces"
+      },
+      {
+        "filename": "fnd-transactions-ext-transaction-event.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/ProductsAndServices/TransactionEvent",
+        "ontology": "FND/TransactionsExt/REATransactions.rdf",
+        "plain_filename": "transaction-event.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/REATransactions/TransactionEvent"
+      },
+      {
+        "filename": "properties/fnd-transactions-ext-gives-rise-to.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/givesRiseTo",
+        "ontology": "FND/TransactionsExt/REATransactions.rdf",
+        "plain_filename": "properties/gives-rise-to.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/REATransactions/givesRiseTo"
+      },
+      {
+        "filename": "properties/fnd-transactions-ext-embodies.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/embodies",
+        "ontology": "FND/TransactionsExt/SecuritiesTransactions.rdf",
+        "plain_filename": "properties/embodies.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/FND/TransactionsExt/SecuritiesTransactions/embodies"
+      },
+      {
+        "filename": "loan-loans-general-servicer.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/Servicer",
+        "ontology": "LOAN/LoansGeneral/Loans.rdf",
+        "plain_filename": "servicer.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Servicer"
+      },
+      {
+        "filename": "loan-real-estate-loans-automated-system.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/Agents/AutomatedSystem",
+        "ontology": "LOAN/RealEstateLoans/MortgageOrigination.rdf",
+        "plain_filename": "automated-system.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/MortgageOrigination/AutomatedSystem"
+      },
+      {
+        "filename": "md-temporal-core-issued.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/DebtIssuance/Issued",
+        "ontology": "MD/TemporalCore/SecurityTradingStatuses.rdf",
+        "plain_filename": "issued.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/MD/TemporalCore/SecurityTradingStatuses/Issued"
+      },
+      {
+        "filename": "properties/sec-debt-has-remarketing-agent.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/hasRemarketingAgent",
+        "ontology": "SEC/Debt/Bonds.rdf",
+        "plain_filename": "properties/has-remarketing-agent.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/hasRemarketingAgent"
+      },
+      {
+        "filename": "properties/sec-debt-is-bank-qualified.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/DebtIssuance/isBankQualified",
+        "ontology": "SEC/Debt/Bonds.rdf",
+        "plain_filename": "properties/is-bank-qualified.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/isBankQualified"
+      },
+      {
+        "filename": "properties/sec-debt-issues.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/issues",
+        "ontology": "SEC/Debt/CollateralizedDebtObligations.rdf",
+        "plain_filename": "properties/issues.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/CollateralizedDebtObligations/issues"
+      },
+      {
+        "filename": "sec-debt-notification-provision.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/NotificationProvision",
+        "ontology": "SEC/Debt/DebtInstruments.rdf",
+        "plain_filename": "notification-provision.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/NotificationProvision"
+      },
+      {
+        "filename": "sec-debt-paying-agent.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/PayingAgent",
+        "ontology": "SEC/Debt/MortgageBackedSecurities.rdf",
+        "plain_filename": "paying-agent.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/MortgageBackedSecurities/PayingAgent"
+      },
+      {
+        "filename": "properties/sec-debt-holds.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/holds",
+        "ontology": "SEC/Debt/SyntheticCDOs.rdf",
+        "plain_filename": "properties/holds.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/SyntheticCDOs/holds"
+      },
+      {
+        "filename": "properties/sec-debt-is-cash.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/CollateralizedDebtObligations/isCash",
+        "ontology": "SEC/Debt/SyntheticCDOs.rdf",
+        "plain_filename": "properties/is-cash.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/SyntheticCDOs/isCash"
+      },
+      {
+        "filename": "properties/sec-debt-issues-2.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/issues",
+        "ontology": "SEC/Debt/SyntheticCDOs.rdf",
+        "plain_filename": "properties/issues.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/SyntheticCDOs/issues"
+      },
+      {
+        "filename": "properties/sec-equities-confers-ownership-of.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/CollateralizedDebtObligations/confersOwnershipOf",
+        "ontology": "SEC/Equities/EquityInstruments.rdf",
+        "plain_filename": "properties/confers-ownership-of.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/confersOwnershipOf"
+      },
+      {
+        "filename": "properties/sec-funds-administered-by.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/LoansRegulatory/administeredBy",
+        "ontology": "SEC/Funds/CollectiveInvestmentVehicles.rdf",
+        "plain_filename": "properties/administered-by.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/CollectiveInvestmentVehicles/administeredBy"
+      },
+      {
+        "filename": "properties/sec-funds-has-transfer-agent.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/hasTransferAgent",
+        "ontology": "SEC/Funds/CollectiveInvestmentVehicles.rdf",
+        "plain_filename": "properties/has-transfer-agent.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/CollectiveInvestmentVehicles/hasTransferAgent"
+      },
+      {
+        "filename": "properties/sec-funds-subscription-period.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceProcess/subscriptionPeriod",
+        "ontology": "SEC/Funds/CollectiveInvestmentVehicles.rdf",
+        "plain_filename": "properties/subscription-period.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/CollectiveInvestmentVehicles/subscriptionPeriod"
+      },
+      {
+        "filename": "properties/sec-funds-is-mandatory.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/isMandatory",
+        "ontology": "SEC/Funds/PensionPlans.rdf",
+        "plain_filename": "properties/is-mandatory.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/PensionPlans/isMandatory"
+      },
+      {
+        "filename": "sec-securities-collective-investment-vehicle.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Funds/Funds/CollectiveInvestmentVehicle",
+        "ontology": "SEC/Securities/Pools.rdf",
+        "plain_filename": "collective-investment-vehicle.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/Pools/CollectiveInvestmentVehicle"
+      },
+      {
+        "filename": "properties/sec-securities-underwrites.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/underwrites",
+        "ontology": "SEC/Securities/SecuritiesIssuance.rdf",
+        "plain_filename": "properties/underwrites.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/underwrites"
+      },
+      {
+        "filename": "sec-securities-portfolio.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Portfolio",
+        "ontology": "SEC/Securities/SecurityAssets.rdf",
+        "plain_filename": "portfolio.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecurityAssets/Portfolio"
+      },
+      {
+        "filename": "properties/sec-securities-has-acquisition-price.md",
+        "kept_resource": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/hasAcquisitionPrice",
+        "ontology": "SEC/Securities/SecurityAssets.rdf",
+        "plain_filename": "properties/has-acquisition-price.md",
+        "resource": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecurityAssets/hasAcquisitionPrice"
+      }
+    ],
+    "unverified": 326,
+    "within_invocation_property_slug_collisions": 0,
+    "within_invocation_slug_collisions": 0
+  }
+}
