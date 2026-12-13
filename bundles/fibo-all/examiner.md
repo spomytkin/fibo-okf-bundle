@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Regu
 tags:
   - "fibo"
   - "fbc"
-  - "regulatoryagencies"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/RegulatoryAgencies"
-    title: "FIBO FBC RegulatoryAgencies — RegulatoryAgencies (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — RegulatoryAgencies (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,7 +27,11 @@ x-fibo-subclass-of:
 x-fibo-restrictions:
   - "isAuthorizedBy exactly 1 RegulatoryAgency"
   - "isPlayedBy exactly 1 LegallyCompetentNaturalPerson"
-  - "isPlayedBy some Nb62b9f57d7074a01aa55f2006ebd92f5"
+  - "isPlayedBy some (hasCapacity some RegulatoryCapacity)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegallyCompetentNaturalPerson"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/RegulatoryAgencies/RegulatoryCapacity"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/RegulatoryAgency"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -60,6 +64,10 @@ Restrictions:
 
 - isAuthorizedBy exactly 1 RegulatoryAgency
 - isPlayedBy exactly 1 LegallyCompetentNaturalPerson
-- isPlayedBy some Nb62b9f57d7074a01aa55f2006ebd92f5
+- isPlayedBy some (hasCapacity some RegulatoryCapacity)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [RegulatoryCapacity](regulatory-capacity.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

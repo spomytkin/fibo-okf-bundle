@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesLi
 tags:
   - "fibo"
   - "sec"
-  - "securitieslistings"
+  - "securities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings"
-    title: "FIBO SEC SecuritiesListings — SecuritiesListings (master-2026-12-06)"
+    title: "FIBO SEC Securities — SecuritiesListings (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,6 +28,9 @@ x-fibo-restrictions:
   - "isProvidedBy min 0 Exchange"
   - "isProvisionedBy min 0 Exchange"
   - "provides min 0 Listing"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/Listing"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/"
@@ -64,4 +67,4 @@ Related concepts in this bundle:
 
 - [Listing](listing.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

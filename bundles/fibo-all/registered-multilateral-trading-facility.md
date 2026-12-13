@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Mark
 tags:
   - "fibo"
   - "fbc"
-  - "markets"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets"
-    title: "FIBO FBC Markets — Markets (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — Markets (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,6 +28,10 @@ x-fibo-restrictions:
   - "isGovernedBy some Jurisdiction"
   - "isManagedBy some FinancialServiceProvider"
   - "isRegisteredBy some RegistrationAuthority"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/FinancialServiceProvider"
+  - "https://www.omg.org/spec/Commons/RegistrationAuthorities/RegistrationAuthority"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/"
@@ -63,4 +67,4 @@ Restrictions:
 - isManagedBy some FinancialServiceProvider
 - isRegisteredBy some RegistrationAuthority
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

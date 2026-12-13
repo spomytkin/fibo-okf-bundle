@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/Nort
 tags:
   - "fibo"
   - "ind"
-  - "useconomicindicators"
+  - "economicindicators"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/USEconomicIndicators"
-    title: "FIBO IND USEconomicIndicators — USEconomicIndicators (master-2026-12-06)"
+    title: "FIBO IND EconomicIndicators — USEconomicIndicators (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,7 +26,7 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/USEconomicIndicators/CurrentEmploymentStatistics"
   - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/USEconomicIndicators/CurrentPopulationSurvey"
 x-fibo-restrictions:
-  - "isSeasonallyAdjusted exactly 1"
+  - "isSeasonallyAdjusted exactly 1 boolean"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
@@ -57,6 +57,6 @@ Subclass of:
 
 Restrictions:
 
-- isSeasonallyAdjusted exactly 1
+- isSeasonallyAdjusted exactly 1 boolean
 
 Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.

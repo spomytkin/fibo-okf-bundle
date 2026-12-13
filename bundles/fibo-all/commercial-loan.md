@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/Commerci
 tags:
   - "fibo"
   - "loan"
-  - "commercialloans"
+  - "loansspecific"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/CommercialLoans"
-    title: "FIBO LOAN CommercialLoans — CommercialLoans (master-2026-12-06)"
+    title: "FIBO LOAN LoansSpecific — CommercialLoans (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,9 +25,12 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan"
 x-fibo-restrictions:
-  - "hasBorrower some Nf00b7c6d1ac041aebb4d138fd0713ae7"
-  - "hasBusinessPurposeDescription min 0"
+  - "hasBorrower some (isPlayedBy some LegalEntity)"
+  - "hasBusinessPurposeDescription min 0 string"
   - "hasObjective min 0 BusinessObjective"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/BusinessObjective"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalEntity"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/"
@@ -51,8 +54,8 @@ Subclass of:
 
 Restrictions:
 
-- hasBorrower some Nf00b7c6d1ac041aebb4d138fd0713ae7
-- hasBusinessPurposeDescription min 0
+- hasBorrower some (isPlayedBy some LegalEntity)
+- hasBusinessPurposeDescription min 0 string
 - hasObjective min 0 BusinessObjective
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

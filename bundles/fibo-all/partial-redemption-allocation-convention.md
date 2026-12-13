@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/PartialRedem
 tags:
   - "fibo"
   - "sec"
-  - "bonds"
+  - "debt"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds"
-    title: "FIBO SEC Bonds — Bonds (master-2026-12-06)"
+    title: "FIBO SEC Debt — Bonds (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,7 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/BusinessDates/Convention"
 x-fibo-restrictions:
-  - "hasRateValue max 1"
+  - "hasRateValue max 1 decimal"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
@@ -76,6 +76,6 @@ Subclass of:
 
 Restrictions:
 
-- hasRateValue max 1
+- hasRateValue max 1 decimal
 
 Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.

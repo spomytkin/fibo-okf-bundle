@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Nort
 tags:
   - "fibo"
   - "fbc"
-  - "caregulatoryagencies"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/NorthAmericanEntities/CARegulatoryAgencies"
-    title: "FIBO FBC CARegulatoryAgencies — CARegulatoryAgencies (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — CARegulatoryAgencies (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,8 +26,11 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/TaxIdentifier"
   - "https://www.omg.org/spec/Commons/Organizations/OrganizationIdentifier"
 x-fibo-restrictions:
-  - "isApplicableIn"
-  - "isMemberOf"
+  - "isApplicableIn value CanadianJurisdiction"
+  - "isMemberOf value BusinessNumberRegistrationIdentifierScheme"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/NorthAmericanJurisdiction/CAGovernmentEntitiesAndJurisdictions/CanadianJurisdiction"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/NorthAmericanEntities/CARegulatoryAgencies/BusinessNumberRegistrationIdentifierScheme"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/NorthAmericanJurisdiction/CAGovernmentEntitiesAndJurisdictions/"
@@ -69,7 +72,7 @@ Subclass of:
 
 Restrictions:
 
-- isApplicableIn
-- isMemberOf
+- isApplicableIn value CanadianJurisdiction
+- isMemberOf value BusinessNumberRegistrationIdentifierScheme
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

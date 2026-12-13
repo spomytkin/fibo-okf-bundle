@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketInd
 tags:
   - "fibo"
   - "ind"
-  - "basketindices"
+  - "marketindices"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices"
-    title: "FIBO IND BasketIndices — BasketIndices (master-2026-12-06)"
+    title: "FIBO IND MarketIndices — BasketIndices (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -29,7 +29,13 @@ x-fibo-restrictions:
   - "hasArgument some PricePerShare"
   - "hasMarketCapitalizationValue some MonetaryAmount"
   - "hasObservedDateTime some CombinedDateTime"
-  - "hasSharesOutstanding some XMLSchema#nonNegativeInteger"
+  - "hasSharesOutstanding some nonNegativeInteger"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PricePerShare"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/ShareIssuer"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/CombinedDateTime"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
@@ -68,6 +74,6 @@ Restrictions:
 - hasArgument some PricePerShare
 - hasMarketCapitalizationValue some MonetaryAmount
 - hasObservedDateTime some CombinedDateTime
-- hasSharesOutstanding some XMLSchema#nonNegativeInteger
+- hasSharesOutstanding some nonNegativeInteger
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

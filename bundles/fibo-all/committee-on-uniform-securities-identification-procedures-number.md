@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesId
 tags:
   - "fibo"
   - "sec"
-  - "securitiesidentificationindividuals"
+  - "securities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals"
-    title: "FIBO SEC SecuritiesIdentificationIndividuals — SecuritiesIdentificationIndividuals (master-2026-12-06)"
+    title: "FIBO SEC Securities — SecuritiesIdentificationIndividuals (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,10 +28,15 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/RegistrationAuthorities/RegisteredIdentifier"
 x-fibo-restrictions:
   - "identifies exactly 1 Security"
-  - "isDefinedIn"
-  - "isIssuedBy"
-  - "isRegisteredBy"
-  - "isRegisteredIn"
+  - "isDefinedIn value CommitteeOnUniformSecuritiesIdentificationProceduresScheme"
+  - "isIssuedBy value CUSIPGlobalServices"
+  - "isRegisteredBy value CUSIPGlobalServices"
+  - "isRegisteredIn value CGSCUSIPAccessRepository"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/CGSCUSIPAccessRepository"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/CUSIPGlobalServices"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIdentificationIndividuals/CommitteeOnUniformSecuritiesIdentificationProceduresScheme"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
@@ -68,9 +73,9 @@ Subclass of:
 Restrictions:
 
 - identifies exactly 1 Security
-- isDefinedIn
-- isIssuedBy
-- isRegisteredBy
-- isRegisteredIn
+- isDefinedIn value CommitteeOnUniformSecuritiesIdentificationProceduresScheme
+- isIssuedBy value CUSIPGlobalServices
+- isRegisteredBy value CUSIPGlobalServices
+- isRegisteredIn value CGSCUSIPAccessRepository
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

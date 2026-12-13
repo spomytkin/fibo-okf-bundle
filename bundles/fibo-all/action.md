@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/Corpora
 tags:
   - "fibo"
   - "cae"
-  - "corporateactions"
+  - "corporateevents"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions"
-    title: "FIBO CAE CorporateActions — CorporateActions (master-2026-12-06)"
+    title: "FIBO CAE CorporateEvents — CorporateActions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,8 +25,12 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/Occurrences/Occurrence"
 x-fibo-restrictions:
-  - "appliesTo some N56cff75030cf4130b81fe0b5c1562ac8"
+  - "appliesTo some (LegalEntity or Security)"
   - "isClassifiedBy some ActionClassifier"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/ActionClassifier"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalEntity"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Lifecycles/"
@@ -53,11 +57,11 @@ Subclass of:
 
 Restrictions:
 
-- appliesTo some N56cff75030cf4130b81fe0b5c1562ac8
+- appliesTo some (LegalEntity or Security)
 - isClassifiedBy some ActionClassifier
 
 Related concepts in this bundle:
 
 - [ActionClassifier](action-classifier.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

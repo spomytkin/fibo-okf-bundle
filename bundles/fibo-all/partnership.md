@@ -13,10 +13,10 @@ sources:
     title: "FIBO BE Partnerships — Partnerships (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,9 +26,13 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/BusinessEntity"
   - "https://www.omg.org/spec/Commons/Organizations/LegalEntity"
 x-fibo-restrictions:
-  - "hasMember some Ne0260e8d59e3434bbeae7dd1a85737e7"
+  - "hasMember some (playsRole some Partner)"
   - "hasObjective min 0 ProfitObjective"
   - "isGovernedBy some PartnershipAgreement"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/ProfitObjective"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/Partnerships/Partnerships/Partner"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/Partnerships/Partnerships/PartnershipAgreement"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -58,12 +62,13 @@ Subclass of:
 
 Restrictions:
 
-- hasMember some Ne0260e8d59e3434bbeae7dd1a85737e7
+- hasMember some (playsRole some Partner)
 - hasObjective min 0 ProfitObjective
 - isGovernedBy some PartnershipAgreement
 
 Related concepts in this bundle:
 
+- [Partner](partner.md)
 - [PartnershipAgreement](partnership-agreement.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

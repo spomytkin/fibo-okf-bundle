@@ -1,0 +1,60 @@
+---
+type: "Ontology Class"
+title: "options vega"
+description: "A measure of the rate of change in an option's theoretical value for a one-unit change in the volatility assumption."
+resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/OptionsVega"
+tags:
+  - "fibo"
+  - "md"
+  - "derivativestemporal"
+sources:
+  - id: "fibo-master-2026-12-06"
+    resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal"
+    title: "FIBO MD DerivativesTemporal — ETOptionsTemporal (master-2026-12-06)"
+generated:
+  by: "fibo-okf-compiler/0.2.0"
+  at: "2026-12-13T12:00:00Z"
+verified:
+  - by: process:owl-consistency-check
+    at: "2026-12-13T12:00:00Z"
+status: stable
+stale_after: "2027-03-31"
+x-fibo-release: "master-2026-12-06"
+x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
+x-fibo-mapping-state: exact
+x-fibo-subclass-of:
+  - "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/OptionsGreek"
+x-fibo-restrictions:
+  - "refersTo some OptionTheoreticalValue"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal/OptionTheoreticalValue"
+x-fibo-imports:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/InstrumentPricing/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/"
+  - "https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+  - "https://www.omg.org/spec/Commons/Documents/"
+---
+
+A measure of the rate of change in an option's theoretical value for a one-unit change in the volatility assumption. Action: add terms that define or influence this.
+
+## FIBO relations
+
+Subclass of:
+
+- [OptionsGreek](options-greek.md)
+
+Restrictions:
+
+- refersTo some OptionTheoreticalValue
+
+Related concepts in this bundle:
+
+- [OptionTheoreticalValue](option-theoretical-value.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

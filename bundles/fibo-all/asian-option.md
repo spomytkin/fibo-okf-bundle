@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Ex
 tags:
   - "fibo"
   - "der"
-  - "exoticoptions"
+  - "derivativescontracts"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions"
-    title: "FIBO DER ExoticOptions — ExoticOptions (master-2026-12-06)"
+    title: "FIBO DER DerivativesContracts — ExoticOptions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -30,7 +30,13 @@ x-fibo-restrictions:
   - "isClassifiedBy exactly 1 AsianOptionClassifier"
   - "isClassifiedBy exactly 1 AveragingStrategy"
   - "usesCurrencyInAveraging exactly 1 Currency"
-  - "usesWeightedAverage exactly 1"
+  - "usesWeightedAverage exactly 1 boolean"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/AsianOptionClassifier"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/AveragingStrategy"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/DatePeriod"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/ExplicitDate"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/"
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/"
@@ -72,11 +78,11 @@ Restrictions:
 - isClassifiedBy exactly 1 AsianOptionClassifier
 - isClassifiedBy exactly 1 AveragingStrategy
 - usesCurrencyInAveraging exactly 1 Currency
-- usesWeightedAverage exactly 1
+- usesWeightedAverage exactly 1 boolean
 
 Related concepts in this bundle:
 
 - [AsianOptionClassifier](asian-option-classifier.md)
 - [AveragingStrategy](averaging-strategy.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

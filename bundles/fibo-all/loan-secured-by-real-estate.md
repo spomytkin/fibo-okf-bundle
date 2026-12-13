@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/Mortga
 tags:
   - "fibo"
   - "loan"
-  - "mortgages"
+  - "realestateloans"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/Mortgages"
-    title: "FIBO LOAN Mortgages — Mortgages (master-2026-12-06)"
+    title: "FIBO LOAN RealEstateLoans — Mortgages (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -30,6 +30,12 @@ x-fibo-restrictions:
   - "hasInitialFundingDate some TransactionDate"
   - "isCollateralizedBy some RealProperty"
   - "refersTo some SecurityAgreement"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/SecurityAgreement"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/TransactionDate"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/DisclosureProvision"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/UseOfProceedsProvision"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/RealProperty/RealProperty"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/"
@@ -60,4 +66,4 @@ Restrictions:
 - isCollateralizedBy some RealProperty
 - refersTo some SecurityAgreement
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Ex
 tags:
   - "fibo"
   - "der"
-  - "exoticoptions"
+  - "derivativescontracts"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions"
-    title: "FIBO DER ExoticOptions — ExoticOptions (master-2026-12-06)"
+    title: "FIBO DER DerivativesContracts — ExoticOptions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -29,6 +29,11 @@ x-fibo-restrictions:
   - "hasExpression min 0 FixedLookbackStrikeExpression"
   - "hasExpression min 0 FloatingLookbackStrikeExpression"
   - "hasLookbackPeriod some DatePeriod"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/FixedLookbackStrikeExpression"
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/ExoticOptions/FloatingLookbackStrikeExpression"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/PriceStructure"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/DatePeriod"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/"
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Options/"
@@ -75,4 +80,4 @@ Related concepts in this bundle:
 - [FixedLookbackStrikeExpression](fixed-lookback-strike-expression.md)
 - [FloatingLookbackStrikeExpression](floating-lookback-strike-expression.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

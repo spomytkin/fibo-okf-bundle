@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Inte
 tags:
   - "fibo"
   - "fbc"
-  - "internationalregistriesandauthorities"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/InternationalRegistriesAndAuthorities"
-    title: "FIBO FBC InternationalRegistriesAndAuthorities — InternationalRegistriesAndAuthorities (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — InternationalRegistriesAndAuthorities (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,10 +26,14 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/RegistrationAuthorities/RegistryEntry"
 x-fibo-restrictions:
   - "comprises some MarketIdentifier"
-  - "hasInitialRegistrationDate exactly 1"
+  - "hasInitialRegistrationDate exactly 1 string"
   - "hasMarketIdentifierCodeStatus exactly 1 MarketIdentifierCodeStatus"
-  - "hasRegistrationRevisionDate max 1"
-  - "isIncludedIn"
+  - "hasRegistrationRevisionDate max 1 string"
+  - "isIncludedIn value MarketIdentifierCodeRegistry"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/InternationalRegistriesAndAuthorities/MarketIdentifierCodeRegistry"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifierCodeStatus"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
@@ -64,9 +68,9 @@ Subclass of:
 Restrictions:
 
 - comprises some MarketIdentifier
-- hasInitialRegistrationDate exactly 1
+- hasInitialRegistrationDate exactly 1 string
 - hasMarketIdentifierCodeStatus exactly 1 MarketIdentifierCodeStatus
-- hasRegistrationRevisionDate max 1
-- isIncludedIn
+- hasRegistrationRevisionDate max 1 string
+- isIncludedIn value MarketIdentifierCodeRegistry
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

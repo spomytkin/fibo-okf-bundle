@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/Nort
 tags:
   - "fibo"
   - "ind"
-  - "caeconomicindicators"
+  - "economicindicators"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators"
-    title: "FIBO IND CAEconomicIndicators — CAEconomicIndicators (master-2026-12-06)"
+    title: "FIBO IND EconomicIndicators — CAEconomicIndicators (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,9 +25,15 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/ProducerPriceIndex"
 x-fibo-restrictions:
-  - "appliesTo some N4757bb8227dc43beba7129b6f464420e"
-  - "hasPublisher"
-  - "isPublishedBy"
+  - "appliesTo some (IndustrialProductsSector or NewHousingSector or RawMaterialsSector)"
+  - "hasPublisher value CanadianStatisticsPublisher"
+  - "isPublishedBy value StatisticsCanada"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/CanadianStatisticsPublisher"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/IndustrialProductsSector"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/NewHousingSector"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/RawMaterialsSector"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/NorthAmericanIndicators/CAEconomicIndicators/StatisticsCanada"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
@@ -56,8 +62,14 @@ Subclass of:
 
 Restrictions:
 
-- appliesTo some N4757bb8227dc43beba7129b6f464420e
-- hasPublisher
-- isPublishedBy
+- appliesTo some (IndustrialProductsSector or NewHousingSector or RawMaterialsSector)
+- hasPublisher value CanadianStatisticsPublisher
+- isPublishedBy value StatisticsCanada
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [IndustrialProductsSector](industrial-products-sector.md)
+- [NewHousingSector](new-housing-sector.md)
+- [RawMaterialsSector](raw-materials-sector.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

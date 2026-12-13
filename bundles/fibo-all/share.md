@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstrume
 tags:
   - "fibo"
   - "sec"
-  - "equityinstruments"
+  - "equities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments"
-    title: "FIBO SEC EquityInstruments — EquityInstruments (master-2026-12-06)"
+    title: "FIBO SEC Equities — EquityInstruments (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,17 +25,22 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/EquityInstrument"
 x-fibo-restrictions:
-  - "confersNumberOfVotesPerShare some XMLSchema#decimal"
+  - "confersNumberOfVotesPerShare some decimal"
   - "confersOwnershipOf some ShareholdersEquity"
-  - "hasAvailableShares min 0"
-  - "hasFloatingStock min 0"
-  - "hasShareClass min 0"
+  - "hasAvailableShares min 0 nonNegativeInteger"
+  - "hasFloatingStock min 0 nonNegativeInteger"
+  - "hasShareClass min 0 string"
   - "hasSharePaymentStatus some SharePaymentStatus"
-  - "hasSharesAuthorized some XMLSchema#nonNegativeInteger"
-  - "hasSharesIssued min 0"
-  - "hasSharesOutstanding min 0"
-  - "hasTreasuryShares min 0"
-  - "hasVotingRestriction min 0"
+  - "hasSharesAuthorized some nonNegativeInteger"
+  - "hasSharesIssued min 0 nonNegativeInteger"
+  - "hasSharesOutstanding min 0 nonNegativeInteger"
+  - "hasTreasuryShares min 0 nonNegativeInteger"
+  - "hasVotingRestriction min 0 string"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#decimal"
+  - "http://www.w3.org/2001/XMLSchema#nonNegativeInteger"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/ShareholdersEquity"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/SharePaymentStatus"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -78,20 +83,20 @@ Subclass of:
 
 Restrictions:
 
-- confersNumberOfVotesPerShare some XMLSchema#decimal
+- confersNumberOfVotesPerShare some decimal
 - confersOwnershipOf some ShareholdersEquity
-- hasAvailableShares min 0
-- hasFloatingStock min 0
-- hasShareClass min 0
+- hasAvailableShares min 0 nonNegativeInteger
+- hasFloatingStock min 0 nonNegativeInteger
+- hasShareClass min 0 string
 - hasSharePaymentStatus some SharePaymentStatus
-- hasSharesAuthorized some XMLSchema#nonNegativeInteger
-- hasSharesIssued min 0
-- hasSharesOutstanding min 0
-- hasTreasuryShares min 0
-- hasVotingRestriction min 0
+- hasSharesAuthorized some nonNegativeInteger
+- hasSharesIssued min 0 nonNegativeInteger
+- hasSharesOutstanding min 0 nonNegativeInteger
+- hasTreasuryShares min 0 nonNegativeInteger
+- hasVotingRestriction min 0 string
 
 Related concepts in this bundle:
 
 - [SharePaymentStatus](share-payment-status.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

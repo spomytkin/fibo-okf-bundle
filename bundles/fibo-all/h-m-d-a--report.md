@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/HomeMo
 tags:
   - "fibo"
   - "loan"
-  - "homemortgagedisclosureactcoveredmortgages"
+  - "realestateloans"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/RealEstateLoans/HomeMortgageDisclosureActCoveredMortgages"
-    title: "FIBO LOAN HomeMortgageDisclosureActCoveredMortgages — HomeMortgageDisclosureActCoveredMortgages (master-2026-12-06)"
+    title: "FIBO LOAN RealEstateLoans — HomeMortgageDisclosureActCoveredMortgages (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,9 +25,14 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Reporting/Report"
 x-fibo-restrictions:
-  - "hasNumberOfEntries some XMLSchema#positiveInteger"
-  - "isSubmittedBy min 0 N200220e891484c0790cc462c212c25d6"
+  - "hasNumberOfEntries some positiveInteger"
+  - "isSubmittedBy min 0 (isPlayedBy some (FormalOrganization and LegalPerson))"
   - "isSubmittedTo some RegulatoryAgency"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#positiveInteger"
+  - "https://www.omg.org/spec/Commons/Organizations/FormalOrganization"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalPerson"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/RegulatoryAgency"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -57,8 +62,8 @@ Subclass of:
 
 Restrictions:
 
-- hasNumberOfEntries some XMLSchema#positiveInteger
-- isSubmittedBy min 0 N200220e891484c0790cc462c212c25d6
+- hasNumberOfEntries some positiveInteger
+- isSubmittedBy min 0 (isPlayedBy some (FormalOrganization and LegalPerson))
 - isSubmittedTo some RegulatoryAgency
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

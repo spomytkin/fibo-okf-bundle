@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity/Polic
 tags:
   - "fibo"
   - "fnd"
-  - "legalcapacity"
+  - "law"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity"
-    title: "FIBO FND LegalCapacity — LegalCapacity (master-2026-12-06)"
+    title: "FIBO FND Law — LegalCapacity (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,11 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of: []
 x-fibo-restrictions:
   - "governs some Strategy"
-  - "implements min 0 Nf5c64920df204954be94ef971499c4ff"
+  - "implements min 0 (Aim or LegalConstruct)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/Aim"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/Strategy"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity/LegalConstruct"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/"
@@ -52,6 +56,10 @@ system of principles, rules and guidelines, adopted by an organization to guide 
 Restrictions:
 
 - governs some Strategy
-- implements min 0 Nf5c64920df204954be94ef971499c4ff
+- implements min 0 (Aim or LegalConstruct)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [LegalConstruct](legal-construct.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

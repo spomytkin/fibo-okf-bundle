@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USP
 tags:
   - "fibo"
   - "fnd"
-  - "uspostalserviceaddresses"
+  - "places"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses"
-    title: "FIBO FND USPostalServiceAddresses — USPostalServiceAddresses (master-2026-12-06)"
+    title: "FIBO FND Places — USPostalServiceAddresses (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,6 +27,9 @@ x-fibo-subclass-of:
 x-fibo-restrictions:
   - "comprises exactly 1 Mailbox"
   - "comprises exactly 1 RuralRoute"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses/Mailbox"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses/RuralRoute"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
@@ -56,4 +59,4 @@ Related concepts in this bundle:
 - [Mailbox](mailbox.md)
 - [RuralRoute](rural-route.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

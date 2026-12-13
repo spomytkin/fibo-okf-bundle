@@ -13,10 +13,10 @@ sources:
     title: "FIBO BE Partnerships — Partnerships (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,7 +26,9 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/Partnerships/Partnerships/Partnership"
 x-fibo-restrictions:
   - "hasGeneralPartner some GeneralPartner"
-  - "hasMember some Nf475fba6bd40446893d083d04b2fa6a8"
+  - "hasMember some (playsRole min 2 GeneralPartner)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/Partnerships/Partnerships/GeneralPartner"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -56,10 +58,10 @@ Subclass of:
 Restrictions:
 
 - hasGeneralPartner some GeneralPartner
-- hasMember some Nf475fba6bd40446893d083d04b2fa6a8
+- hasMember some (playsRole min 2 GeneralPartner)
 
 Related concepts in this bundle:
 
 - [GeneralPartner](general-partner.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

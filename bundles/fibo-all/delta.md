@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOp
 tags:
   - "fibo"
   - "md"
-  - "etoptionstemporal"
+  - "derivativestemporal"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/MD/DerivativesTemporal/ETOptionsTemporal"
-    title: "FIBO MD ETOptionsTemporal — ETOptionsTemporal (master-2026-12-06)"
+    title: "FIBO MD DerivativesTemporal — ETOptionsTemporal (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"

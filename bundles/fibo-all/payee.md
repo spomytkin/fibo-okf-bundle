@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/Pay
 tags:
   - "fibo"
   - "fnd"
-  - "paymentsandschedules"
+  - "productsandservices"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/PaymentsAndSchedules"
-    title: "FIBO FND PaymentsAndSchedules — PaymentsAndSchedules (master-2026-12-06)"
+    title: "FIBO FND ProductsAndServices — PaymentsAndSchedules (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,9 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/Obligee"
 x-fibo-restrictions:
-  - "isPlayedBy some N36ee6de2a8154dd0bee31330275a293c"
+  - "isPlayedBy some (isAPartyTo some PaymentObligation)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/PaymentsAndSchedules/PaymentObligation"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/"
@@ -53,6 +55,10 @@ Subclass of:
 
 Restrictions:
 
-- isPlayedBy some N36ee6de2a8154dd0bee31330275a293c
+- isPlayedBy some (isAPartyTo some PaymentObligation)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [PaymentObligation](payment-obligation.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

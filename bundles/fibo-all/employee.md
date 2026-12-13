@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrg
 tags:
   - "fibo"
   - "fnd"
-  - "formalorganizations"
+  - "organizations"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations"
-    title: "FIBO FND FormalOrganizations — FormalOrganizations (master-2026-12-06)"
+    title: "FIBO FND Organizations — FormalOrganizations (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,6 +28,10 @@ x-fibo-restrictions:
   - "isEmployedIn some Employment"
   - "isEmployeeOf some Employer"
   - "isPlayedBy some Person"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employer"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employment"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/"
@@ -60,4 +64,4 @@ Related concepts in this bundle:
 - [Employer](employer.md)
 - [Employment](employment.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

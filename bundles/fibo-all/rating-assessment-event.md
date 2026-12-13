@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/Ra
 tags:
   - "fibo"
   - "fnd"
-  - "ratings"
+  - "arrangements"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings"
-    title: "FIBO FND Ratings — Ratings (master-2026-12-06)"
+    title: "FIBO FND Arrangements — Ratings (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -29,6 +29,11 @@ x-fibo-restrictions:
   - "hasOutput min 0 RatingReport"
   - "hasOutput some Rating"
   - "isProvidedBy some RatingParty"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/Rating"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/RatingAssessmentActivity"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/RatingParty"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/RatingReport"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Assessments/"
@@ -68,4 +73,4 @@ Related concepts in this bundle:
 - [RatingParty](rating-party.md)
 - [RatingReport](rating-report.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

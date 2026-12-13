@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/Owne
 tags:
   - "fibo"
   - "be"
-  - "ownershipparties"
+  - "ownershipandcontrol"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties"
-    title: "FIBO BE OwnershipParties — OwnershipParties (master-2026-12-06)"
+    title: "FIBO BE OwnershipAndControl — OwnershipParties (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,12 +25,21 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Ownership"
 x-fibo-restrictions:
-  - "hasOwnedEntity some Nf05eb0ad40274caaaf07849c2924e665"
-  - "hasOwnershipPercentage min 0"
+  - "hasOwnedEntity some (BusinessEntity or LegalEntity or NotForProfitOrganization)"
+  - "hasOwnershipPercentage min 0 decimal"
   - "hasOwningEntity some LegalPerson"
   - "isClassifiedBy exactly 1 RelationshipStatus"
-  - "isConferredBy min 0 N0d4afc762dc941028fa2dde7040c9a17"
+  - "isConferredBy min 0 (Contract or OwnersEquity)"
   - "isQualifiedBy min 0 RelationshipQualifier"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/NotForProfitOrganization"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/RelationshipQualifier"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/RelationshipStatus"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/BusinessEntity"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/Contract"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/OwnersEquity"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalEntity"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalPerson"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/"
@@ -57,11 +66,11 @@ Subclass of:
 
 Restrictions:
 
-- hasOwnedEntity some Nf05eb0ad40274caaaf07849c2924e665
-- hasOwnershipPercentage min 0
+- hasOwnedEntity some (BusinessEntity or LegalEntity or NotForProfitOrganization)
+- hasOwnershipPercentage min 0 decimal
 - hasOwningEntity some LegalPerson
 - isClassifiedBy exactly 1 RelationshipStatus
-- isConferredBy min 0 N0d4afc762dc941028fa2dde7040c9a17
+- isConferredBy min 0 (Contract or OwnersEquity)
 - isQualifiedBy min 0 RelationshipQualifier
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

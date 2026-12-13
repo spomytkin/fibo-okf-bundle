@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Mark
 tags:
   - "fibo"
   - "fbc"
-  - "markets"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets"
-    title: "FIBO FBC Markets — Markets (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — Markets (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,9 +25,13 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange"
 x-fibo-restrictions:
-  - "isClassifiedBy"
+  - "isClassifiedBy value MarketCategoryClassifier-RMKT"
   - "isGovernedBy some Jurisdiction"
   - "isRegulatedBy some RegulatoryAgency"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketCategoryClassifier-RMKT"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/RegulatoryAgency"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/"
@@ -61,8 +65,8 @@ Subclass of:
 
 Restrictions:
 
-- isClassifiedBy
+- isClassifiedBy value MarketCategoryClassifier-RMKT
 - isGovernedBy some Jurisdiction
 - isRegulatedBy some RegulatoryAgency
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

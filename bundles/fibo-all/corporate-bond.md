@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/CorporateBon
 tags:
   - "fibo"
   - "sec"
-  - "bonds"
+  - "debt"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds"
-    title: "FIBO SEC Bonds — Bonds (master-2026-12-06)"
+    title: "FIBO SEC Debt — Bonds (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,9 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/Bonds/Bond"
 x-fibo-restrictions:
-  - "isIssuedBy some N02741e9c549e4594aaba83ccf68db77e"
+  - "isIssuedBy some (isPlayedBy some LegalEntity)"
+x-fibo-filler-iris:
+  - "https://www.omg.org/spec/Commons/Organizations/LegalEntity"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/GovernmentEntities/GovernmentEntities/"
@@ -78,6 +80,6 @@ Subclass of:
 
 Restrictions:
 
-- isIssuedBy some N02741e9c549e4594aaba83ccf68db77e
+- isIssuedBy some (isPlayedBy some LegalEntity)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

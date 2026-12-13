@@ -13,10 +13,10 @@ sources:
     title: "FIBO BE FunctionalEntities — FunctionalEntities (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,9 +27,13 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/CodesAndCodeSets/CodeElement"
 x-fibo-restrictions:
   - "classifies some Merchant"
-  - "hasMerchantCategoryDescription some XMLSchema#string"
-  - "hasTag exactly 1"
+  - "hasMerchantCategoryDescription some string"
+  - "hasTag exactly 1 string"
   - "isDefinedIn exactly 1 MerchantCategoryCodeScheme"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#string"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/Merchant"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/MerchantCategoryCodeScheme"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/"
@@ -60,8 +64,8 @@ Subclass of:
 Restrictions:
 
 - classifies some Merchant
-- hasMerchantCategoryDescription some XMLSchema#string
-- hasTag exactly 1
+- hasMerchantCategoryDescription some string
+- hasTag exactly 1 string
 - isDefinedIn exactly 1 MerchantCategoryCodeScheme
 
 Related concepts in this bundle:
@@ -69,4 +73,4 @@ Related concepts in this bundle:
 - [Merchant](merchant.md)
 - [MerchantCategoryCodeScheme](merchant-category-code-scheme.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

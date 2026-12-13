@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/Ra
 tags:
   - "fibo"
   - "fnd"
-  - "ratings"
+  - "arrangements"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings"
-    title: "FIBO FND Ratings — Ratings (master-2026-12-06)"
+    title: "FIBO FND Arrangements — Ratings (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,9 +26,12 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/Classifiers/ClassificationScheme"
 x-fibo-restrictions:
   - "defines some RatingScore"
-  - "hasBestMeasure max 1"
-  - "hasWorstMeasure max 1"
+  - "hasBestMeasure max 1 decimal"
+  - "hasWorstMeasure max 1 decimal"
   - "isManagedBy exactly 1 RatingScalePublisher"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/RatingScalePublisher"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Ratings/RatingScore"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Assessments/"
@@ -57,8 +60,8 @@ Subclass of:
 Restrictions:
 
 - defines some RatingScore
-- hasBestMeasure max 1
-- hasWorstMeasure max 1
+- hasBestMeasure max 1 decimal
+- hasWorstMeasure max 1 decimal
 - isManagedBy exactly 1 RatingScalePublisher
 
 Related concepts in this bundle:
@@ -66,4 +69,4 @@ Related concepts in this bundle:
 - [RatingScalePublisher](rating-scale-publisher.md)
 - [RatingScore](rating-score.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

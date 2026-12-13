@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRe
 tags:
   - "fibo"
   - "sec"
-  - "securitiesrestrictions"
+  - "securities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRestrictions"
-    title: "FIBO SEC SecuritiesRestrictions — SecuritiesRestrictions (master-2026-12-06)"
+    title: "FIBO SEC Securities — SecuritiesRestrictions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,8 +25,14 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity/LegalObligation"
 x-fibo-restrictions:
-  - "appliesTo only N683c4aadc63146f7a6f4fbebd21e6073"
-  - "isMandatedBy only N3ea63f85e59e489f82ad0c010808225d"
+  - "appliesTo only (FinancialInstrument or Listing)"
+  - "isMandatedBy only (Contract or SecuritiesRegulation or StatuteLaw)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/Contract"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCore/StatuteLaw"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/Listing"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRestrictions/SecuritiesRegulation"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/"
@@ -56,7 +62,11 @@ Subclass of:
 
 Restrictions:
 
-- appliesTo only N683c4aadc63146f7a6f4fbebd21e6073
-- isMandatedBy only N3ea63f85e59e489f82ad0c010808225d
+- appliesTo only (FinancialInstrument or Listing)
+- isMandatedBy only (Contract or SecuritiesRegulation or StatuteLaw)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [SecuritiesRegulation](securities-regulation.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

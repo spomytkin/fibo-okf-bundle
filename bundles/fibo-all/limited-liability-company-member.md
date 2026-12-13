@@ -13,10 +13,10 @@ sources:
     title: "FIBO BE PrivateLimitedCompanies — PrivateLimitedCompanies (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,9 +28,12 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwner"
   - "https://www.omg.org/spec/Commons/Organizations/OrganizationMember"
 x-fibo-restrictions:
-  - "isControllingMemberOf min 0 N3f359213551245e880335c234593e58b"
+  - "isControllingMemberOf min 0 (isPlayedBy some LimitedLiabilityCompany)"
   - "isPlayedBy exactly 1 LegallyCompetentNaturalPerson"
-  - "isPlayedBy some N6d4025447a5f4d87a2b008590d42b7a4"
+  - "isPlayedBy some (isMemberOf some LimitedLiabilityCompany)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegallyCompetentNaturalPerson"
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/PrivateLimitedCompanies/PrivateLimitedCompanies/LimitedLiabilityCompany"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/"
@@ -56,8 +59,12 @@ Subclass of:
 
 Restrictions:
 
-- isControllingMemberOf min 0 N3f359213551245e880335c234593e58b
+- isControllingMemberOf min 0 (isPlayedBy some LimitedLiabilityCompany)
 - isPlayedBy exactly 1 LegallyCompetentNaturalPerson
-- isPlayedBy some N6d4025447a5f4d87a2b008590d42b7a4
+- isPlayedBy some (isMemberOf some LimitedLiabilityCompany)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [LimitedLiabilityCompany](limited-liability-company.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

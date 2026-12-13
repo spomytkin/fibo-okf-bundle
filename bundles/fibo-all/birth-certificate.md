@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/
 tags:
   - "fibo"
   - "fnd"
-  - "people"
+  - "agentsandpeople"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People"
-    title: "FIBO FND People — People (master-2026-12-06)"
+    title: "FIBO FND AgentsAndPeople — People (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,6 +27,8 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/Documents/Certificate"
 x-fibo-restrictions:
   - "isIdentifiedBy exactly 1 BirthCertificateIdentifier"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/BirthCertificateIdentifier"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/IdentifiersAndIndices/"
@@ -69,4 +71,4 @@ Related concepts in this bundle:
 
 - [BirthCertificateIdentifier](birth-certificate-identifier.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

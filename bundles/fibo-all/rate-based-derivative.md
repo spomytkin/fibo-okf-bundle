@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/De
 tags:
   - "fibo"
   - "der"
-  - "derivativesbasics"
+  - "derivativescontracts"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics"
-    title: "FIBO DER DerivativesBasics — DerivativesBasics (master-2026-12-06)"
+    title: "FIBO DER DerivativesContracts — DerivativesBasics (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,12 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/DerivativeInstrument"
 x-fibo-restrictions:
-  - "hasUnderlier some Naeb79baf3ec14a9ab1a9516baf2b3572"
+  - "hasUnderlier some (isPlayedBy min 0 (BasketOfIndices or EconomicIndicator or MarketRate or QuotedExchangeRate))"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/EconomicIndicators/EconomicIndicators/EconomicIndicator"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/ForeignExchange/ForeignExchange/QuotedExchangeRate"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/Indicators/Indicators/MarketRate"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/Baskets/BasketOfIndices"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
@@ -74,6 +79,6 @@ Subclass of:
 
 Restrictions:
 
-- hasUnderlier some Naeb79baf3ec14a9ab1a9516baf2b3572
+- hasUnderlier some (isPlayedBy min 0 (BasketOfIndices or EconomicIndicator or MarketRate or QuotedExchangeRate))
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

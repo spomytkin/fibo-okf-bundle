@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/ACTUS/ACTUSContractTerms/AC
 tags:
   - "fibo"
   - "actus"
-  - "actuscontractterms"
+  - "root"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/ACTUS/ACTUSContractTerms"
-    title: "FIBO ACTUS ACTUSContractTerms — ACTUSContractTerms (master-2026-12-06)"
+    title: "FIBO ACTUS Root — ACTUSContractTerms (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,8 +27,11 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/MVF/MultipleVocabularyFacility/VocabularyEntry"
 x-fibo-restrictions:
   - "classifies some ACTUSContractTerm"
-  - "isDefinedIn"
-  - "isIncludedIn"
+  - "isDefinedIn value AlgorithmicContractTypesDataDictionary"
+  - "isIncludedIn value AlgorithmicContractTypesDataDictionary"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/ACTUS/ACTUSContractTerms/ACTUSContractTerm"
+  - "https://spec.edmcouncil.org/fibo/ontology/ACTUS/ACTUSContractTerms/AlgorithmicContractTypesDataDictionary"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/ACTUS/ACTUSTaxonomy/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
@@ -57,11 +60,11 @@ Subclass of:
 Restrictions:
 
 - classifies some ACTUSContractTerm
-- isDefinedIn
-- isIncludedIn
+- isDefinedIn value AlgorithmicContractTypesDataDictionary
+- isIncludedIn value AlgorithmicContractTypesDataDictionary
 
 Related concepts in this bundle:
 
 - [ACTUSContractTerm](a-c-t-u-s-contract-term.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

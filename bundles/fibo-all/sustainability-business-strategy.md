@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/GreenLoa
 tags:
   - "fibo"
   - "loan"
-  - "greenloans"
+  - "loansspecific"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/GreenLoans"
-    title: "FIBO LOAN GreenLoans — GreenLoans (master-2026-12-06)"
+    title: "FIBO LOAN LoansSpecific — GreenLoans (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,6 +28,10 @@ x-fibo-restrictions:
   - "hasObjective some SustainabilityBusinessObjective"
   - "isCharacterizedBy some SustainabilityKeyPerformanceIndicator"
   - "isEvidencedBy min 0 SustainabilityPerformanceTarget"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/GreenLoans/SustainabilityBusinessObjective"
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/GreenLoans/SustainabilityKeyPerformanceIndicator"
+  - "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansSpecific/GreenLoans/SustainabilityPerformanceTarget"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/FunctionalEntities/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
@@ -78,4 +82,4 @@ Related concepts in this bundle:
 - [SustainabilityKeyPerformanceIndicator](sustainability-key-performance-indicator.md)
 - [SustainabilityPerformanceTarget](sustainability-performance-target.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstrume
 tags:
   - "fibo"
   - "sec"
-  - "equityinstruments"
+  - "equities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments"
-    title: "FIBO SEC EquityInstruments — EquityInstruments (master-2026-12-06)"
+    title: "FIBO SEC Equities — EquityInstruments (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,9 +25,12 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/SEC/Equities/EquityInstruments/PreferredDividend"
 x-fibo-restrictions:
-  - "describesActualExpression min 0"
+  - "describesActualExpression min 0 string"
   - "hasAdjustableDividendRate some PercentageMonetaryAmount"
   - "hasQuantityKind min 0 InterestRateBenchmark"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/PercentageMonetaryAmount"
+  - "https://spec.edmcouncil.org/fibo/ontology/IND/InterestRates/InterestRates/InterestRateBenchmark"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -72,8 +75,8 @@ Subclass of:
 
 Restrictions:
 
-- describesActualExpression min 0
+- describesActualExpression min 0 string
 - hasAdjustableDividendRate some PercentageMonetaryAmount
 - hasQuantityKind min 0 InterestRateBenchmark
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

@@ -13,10 +13,10 @@ sources:
     title: "FIBO BE Trusts — Trusts (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,7 +26,10 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/Organizations/OrganizationMember"
 x-fibo-restrictions:
   - "isPlayedBy only Party"
-  - "isPlayedBy some N5a289f20cd8b4705bd2f7a8f95a5287d"
+  - "isPlayedBy some (isAPartyTo exactly 1 TrustAgreement)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BE/Trusts/Trusts/TrustAgreement"
+  - "https://www.omg.org/spec/Commons/PartiesAndSituations/Party"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
@@ -55,6 +58,10 @@ Subclass of:
 Restrictions:
 
 - isPlayedBy only Party
-- isPlayedBy some N5a289f20cd8b4705bd2f7a8f95a5287d
+- isPlayedBy some (isAPartyTo exactly 1 TrustAgreement)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [TrustAgreement](trust-agreement.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

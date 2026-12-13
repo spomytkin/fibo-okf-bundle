@@ -1,55 +1,65 @@
 ---
 type: "Ontology Class"
 title: "obligor"
-description: "party that is bound legally or by agreement to repay a debt, make a payment, do something, or refrain from doing something"
-resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/Obligor"
+description: "obligor — FIBO class with no definition in the source ontology (unverified; synthesized description)."
+resource: "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/Obligor"
 tags:
   - "fibo"
-  - "fnd"
-  - "agreements"
+  - "bp"
+  - "securitiesissuance"
 sources:
   - id: "fibo-master-2026-12-06"
-    resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements"
-    title: "FIBO FND Agreements — Agreements (master-2026-12-06)"
+    resource: "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance"
+    title: "FIBO BP SecuritiesIssuance — MuniIssuance (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
-verified:
-  - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
 x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
 x-fibo-mapping-state: exact
-x-fibo-subclass-of:
-  - "https://www.omg.org/spec/Commons/PartiesAndSituations/PartyRole"
+x-fibo-gate:
+  - "missing-definition"
+x-fibo-subclass-of: []
 x-fibo-restrictions:
-  - "hasObligation some Commitment"
-  - "isPlayedBy some N8f0539eeba9d4e61a549a6dda0cab789"
+  - "obligorTo some SecuritiesUnderwritingIssuanceProcess"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/MuniIssuance/SecuritiesUnderwritingIssuanceProcess"
 x-fibo-imports:
-  - "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/"
+  - "https://spec.edmcouncil.org/fibo/ontology/BP/Process/FinancialContextAndProcess/"
+  - "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/DebtIssuance/"
+  - "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceDocuments/"
+  - "https://spec.edmcouncil.org/fibo/ontology/BP/SecuritiesIssuance/IssuanceProcess/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Agreements/"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/DebtInstruments/"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesIssuance/"
   - "https://www.omg.org/spec/Commons/AnnotationVocabulary/"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/"
+  - "https://www.omg.org/spec/Commons/Documents/"
   - "https://www.omg.org/spec/Commons/PartiesAndSituations/"
+  - "https://www.omg.org/spec/Commons/QuantitiesAndUnits/"
+  - "https://www.omg.org/spec/Commons/RegulatoryAgencies/"
   - "https://www.omg.org/spec/Commons/RolesAndCompositions/"
 ---
 
-party that is bound legally or by agreement to repay a debt, make a payment, do something, or refrain from doing something
+No definition in the source ontology; label, superclass and restrictions are as declared there. The description above is synthesized by the compiler, not FIBO text.
+
+Unverified: this class did not pass the compiler's consistency check (missing-definition), so it carries no `verified` entry. Treat its annotations as unconfirmed.
 
 ## FIBO relations
 
-Subclass of:
-
-- [https://www.omg.org/spec/Commons/PartiesAndSituations/PartyRole](https://www.omg.org/spec/Commons/PartiesAndSituations/PartyRole)
-
 Restrictions:
 
-- hasObligation some Commitment
-- isPlayedBy some N8f0539eeba9d4e61a549a6dda0cab789
+- obligorTo some SecuritiesUnderwritingIssuanceProcess
 
 Related concepts in this bundle:
 
-- [Commitment](commitment.md)
+- [SecuritiesUnderwritingIssuanceProcess](securities-underwriting-issuance-process.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Obje
 tags:
   - "fibo"
   - "fnd"
-  - "objectives"
+  - "goalsandobjectives"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives"
-    title: "FIBO FND Objectives — Objectives (master-2026-12-06)"
+    title: "FIBO FND GoalsAndObjectives — Objectives (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,14 +25,21 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/PartiesAndSituations/Situation"
 x-fibo-restrictions:
-  - "hasDescription some XMLSchema#string"
+  - "hasDescription some string"
   - "hasGoal min 0 Goal"
-  - "hasInput"
+  - "hasInput min 0"
   - "hasName min 0 ProjectName"
   - "hasObjective min 0 Objective"
-  - "hasOutput"
+  - "hasOutput min 0"
   - "isIdentifiedBy min 0 ProjectIdentifier"
   - "isMemberOf min 0 Program"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#string"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/Goal"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/Objective"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/Program"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/ProjectIdentifier"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/ProjectName"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/DatesAndTimes/Occurrences/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/"
@@ -59,12 +66,12 @@ Subclass of:
 
 Restrictions:
 
-- hasDescription some XMLSchema#string
+- hasDescription some string
 - hasGoal min 0 Goal
-- hasInput
+- hasInput min 0
 - hasName min 0 ProjectName
 - hasObjective min 0 Objective
-- hasOutput
+- hasOutput min 0
 - isIdentifiedBy min 0 ProjectIdentifier
 - isMemberOf min 0 Program
 
@@ -76,4 +83,4 @@ Related concepts in this bundle:
 - [ProjectIdentifier](project-identifier.md)
 - [ProjectName](project-name.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

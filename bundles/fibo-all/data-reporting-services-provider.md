@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Mark
 tags:
   - "fibo"
   - "fbc"
-  - "markets"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets"
-    title: "FIBO FBC Markets — Markets (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — Markets (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,11 +26,15 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/MarketDataProvider"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Reporting/ReportingParty"
 x-fibo-restrictions:
-  - "hasFacilityAcronym min 0"
-  - "hasFormalName min 0"
+  - "hasFacilityAcronym min 0 Literal"
+  - "hasFormalName min 0 Literal"
   - "isIdentifiedBy min 0 MarketIdentifier"
   - "operatesInCountry some Country"
   - "operatesInMunicipality some Municipality"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier"
+  - "https://www.omg.org/spec/Commons/Locations/Country"
+  - "https://www.omg.org/spec/Commons/Locations/Municipality"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/"
@@ -63,8 +67,8 @@ Subclass of:
 
 Restrictions:
 
-- hasFacilityAcronym min 0
-- hasFormalName min 0
+- hasFacilityAcronym min 0 Literal
+- hasFormalName min 0 Literal
 - isIdentifiedBy min 0 MarketIdentifier
 - operatesInCountry some Country
 - operatesInMunicipality some Municipality
@@ -73,4 +77,4 @@ Related concepts in this bundle:
 
 - [MarketIdentifier](market-identifier.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/Corpora
 tags:
   - "fibo"
   - "cae"
-  - "corporateactions"
+  - "corporateevents"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions"
-    title: "FIBO CAE CorporateActions — CorporateActions (master-2026-12-06)"
+    title: "FIBO CAE CorporateEvents — CorporateActions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,7 +26,10 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Lifecycles/LifecycleStatus"
 x-fibo-restrictions:
   - "classifies some Action"
-  - "hasTag some XMLSchema#string"
+  - "hasTag some string"
+x-fibo-filler-iris:
+  - "http://www.w3.org/2001/XMLSchema#string"
+  - "https://spec.edmcouncil.org/fibo/ontology/CAE/CorporateEvents/CorporateActions/Action"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Lifecycles/"
@@ -52,10 +55,10 @@ Subclass of:
 Restrictions:
 
 - classifies some Action
-- hasTag some XMLSchema#string
+- hasTag some string
 
 Related concepts in this bundle:
 
 - [Action](action.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

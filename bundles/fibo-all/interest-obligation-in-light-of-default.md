@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditE
 tags:
   - "fibo"
   - "fbc"
-  - "creditevents"
+  - "debtandequities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/CreditEvents"
-    title: "FIBO FBC CreditEvents — CreditEvents (master-2026-12-06)"
+    title: "FIBO FBC DebtAndEquities — CreditEvents (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -27,8 +27,12 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Law/LegalCapacity/ContractualObligation"
 x-fibo-restrictions:
   - "hasDefaultInterestCompoundingBasis max 1 DatePeriod"
-  - "isDefaultInterestApplicable max 1"
-  - "isMandatedBy some PaymentObligation"
+  - "isDefaultInterestApplicable max 1 boolean"
+  - "isMandatedBy some (CreditAgreement or PaymentObligation) and isMandatedBy some PaymentObligation"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/CreditAgreement"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/ProductsAndServices/PaymentsAndSchedules/PaymentObligation"
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/DatePeriod"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/"
@@ -56,7 +60,7 @@ Subclass of:
 Restrictions:
 
 - hasDefaultInterestCompoundingBasis max 1 DatePeriod
-- isDefaultInterestApplicable max 1
-- isMandatedBy some PaymentObligation
+- isDefaultInterestApplicable max 1 boolean
+- isMandatedBy some (CreditAgreement or PaymentObligation) and isMandatedBy some PaymentObligation
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

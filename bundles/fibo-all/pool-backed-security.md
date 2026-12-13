@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/PoolBackedSecuriti
 tags:
   - "fibo"
   - "sec"
-  - "poolbackedsecurities"
+  - "debt"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/PoolBackedSecurities"
-    title: "FIBO SEC PoolBackedSecurities — PoolBackedSecurities (master-2026-12-06)"
+    title: "FIBO SEC Debt — PoolBackedSecurities (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -28,7 +28,11 @@ x-fibo-restrictions:
   - "hasEstimatedTotalCollateralValueAtIssuance min 0 CollateralValueAsOfDate"
   - "isBasedOn some InstrumentPool"
   - "isCharacterizedBy min 0 DebtPoolStatisticalMeasure"
-  - "isPassThrough exactly 1"
+  - "isPassThrough exactly 1 boolean"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/CollateralValueAsOfDate"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Debt/PoolBackedSecurities/DebtPoolStatisticalMeasure"
+  - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/Pools/InstrumentPool"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/"
@@ -64,10 +68,10 @@ Restrictions:
 - hasEstimatedTotalCollateralValueAtIssuance min 0 CollateralValueAsOfDate
 - isBasedOn some InstrumentPool
 - isCharacterizedBy min 0 DebtPoolStatisticalMeasure
-- isPassThrough exactly 1
+- isPassThrough exactly 1 boolean
 
 Related concepts in this bundle:
 
 - [DebtPoolStatisticalMeasure](debt-pool-statistical-measure.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

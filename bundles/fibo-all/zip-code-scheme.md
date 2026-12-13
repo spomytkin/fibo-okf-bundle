@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USP
 tags:
   - "fibo"
   - "fnd"
-  - "uspostalserviceaddresses"
+  - "places"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses"
-    title: "FIBO FND USPostalServiceAddresses — USPostalServiceAddresses (master-2026-12-06)"
+    title: "FIBO FND Places — USPostalServiceAddresses (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,7 +26,10 @@ x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/CodesAndCodeSets/CodeSet"
   - "https://www.omg.org/spec/Commons/Identifiers/IdentificationScheme"
 x-fibo-restrictions:
-  - "hasMember some N4bfd78ae13f941a08e8f894af43964cc"
+  - "hasMember some (ZIPCode or ZIPPlus4Code)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses/ZIPCode"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/NorthAmerica/USPostalServiceAddresses/ZIPPlus4Code"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
@@ -49,6 +52,11 @@ Subclass of:
 
 Restrictions:
 
-- hasMember some N4bfd78ae13f941a08e8f894af43964cc
+- hasMember some (ZIPCode or ZIPPlus4Code)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [ZIPCode](z-i-p-code.md)
+- [ZIPPlus4Code](z-i-p-plus4-code.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

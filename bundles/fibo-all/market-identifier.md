@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Mark
 tags:
   - "fibo"
   - "fbc"
-  - "markets"
+  - "functionalentities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets"
-    title: "FIBO FBC Markets — Markets (master-2026-12-06)"
+    title: "FIBO FBC FunctionalEntities — Markets (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -25,7 +25,12 @@ x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/Identifiers/Identifier"
 x-fibo-restrictions:
-  - "identifies some Nb0f5f7735bbd459ba74bd60e06f75c3d"
+  - "identifies some (CryptoAssetServicesProvider or DataReportingServicesProvider or Exchange or TradeReportingFacility)"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/CryptoAssetServicesProvider"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/DataReportingServicesProvider"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange"
+  - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/TradeReportingFacility"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/FunctionalEntities/Publishers/"
   - "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/"
@@ -62,6 +67,13 @@ Subclass of:
 
 Restrictions:
 
-- identifies some Nb0f5f7735bbd459ba74bd60e06f75c3d
+- identifies some (CryptoAssetServicesProvider or DataReportingServicesProvider or Exchange or TradeReportingFacility)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Related concepts in this bundle:
+
+- [CryptoAssetServicesProvider](crypto-asset-services-provider.md)
+- [DataReportingServicesProvider](data-reporting-services-provider.md)
+- [Exchange](exchange.md)
+- [TradeReportingFacility](trade-reporting-facility.md)
+
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

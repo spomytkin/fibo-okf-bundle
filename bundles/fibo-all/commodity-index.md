@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/Co
 tags:
   - "fibo"
   - "der"
-  - "commoditiescontracts"
+  - "derivativescontracts"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts"
-    title: "FIBO DER CommoditiesContracts — CommoditiesContracts (master-2026-12-06)"
+    title: "FIBO DER DerivativesContracts — CommoditiesContracts (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,6 +26,8 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/IND/MarketIndices/BasketIndices/ReferenceIndex"
 x-fibo-restrictions:
   - "isBasedOn some BasketOfCommodities"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/CommoditiesContracts/BasketOfCommodities"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/DerivativesBasics/"
   - "https://spec.edmcouncil.org/fibo/ontology/DER/DerivativesContracts/FuturesAndForwards/"
@@ -64,4 +66,4 @@ Related concepts in this bundle:
 
 - [BasketOfCommodities](basket-of-commodities.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

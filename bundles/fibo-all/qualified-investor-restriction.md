@@ -6,17 +6,17 @@ resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRe
 tags:
   - "fibo"
   - "sec"
-  - "securitiesrestrictions"
+  - "securities"
 sources:
   - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRestrictions"
-    title: "FIBO SEC SecuritiesRestrictions — SecuritiesRestrictions (master-2026-12-06)"
+    title: "FIBO SEC Securities — SecuritiesRestrictions (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-12-06T12:00:00Z"
+  at: "2026-12-13T12:00:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-12-06T12:00:00Z"
+    at: "2026-12-13T12:00:00Z"
 status: stable
 stale_after: "2027-03-31"
 x-fibo-release: "master-2026-12-06"
@@ -26,6 +26,8 @@ x-fibo-subclass-of:
   - "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesRestrictions/LegalHoldingRestriction"
 x-fibo-restrictions:
   - "hasHoldingPeriod only DatePeriod"
+x-fibo-filler-iris:
+  - "https://www.omg.org/spec/Commons/DatesAndTimes/DatePeriod"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/"
   - "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/"
@@ -59,4 +61,4 @@ Restrictions:
 
 - hasHoldingPeriod only DatePeriod
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.
