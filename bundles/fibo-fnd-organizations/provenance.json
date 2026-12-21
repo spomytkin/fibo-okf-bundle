@@ -1,20 +1,20 @@
 {
   "bundle_format": "OKF",
-  "bundle_name": "fibo-fnd-organizations",
+  "bundle_name": "org-rebuild",
   "compiler": {
     "dependencies": {
       "rdflib": "7.6.0"
     },
     "name": "fibo-okf-compiler",
     "python_version": "3.12.3",
-    "script_sha256": "b7d9a0f1ab3bfbd8b46cfe875b824df49137b9bc316f92cf57293cca60d68ce4",
+    "script_sha256": "c7d5099f437c1f065ac0183148858ec118bcf056867709ed6dba2db9b70a59fa",
     "version": "0.2.0"
   },
-  "generated_at": "2026-11-29T04:07:21Z",
+  "generated_at": "2026-12-21T02:32:00Z",
   "okf_version": "0.3",
   "source": {
-    "fibo_release": "2026Q3",
-    "git_revision": "2d73435a4419b66b7c9f44cb9763e35fe8ac7890",
+    "fibo_release": "master-2026-12-06",
+    "git_revision": "33a92cd34285d532c158da97bb42add089f135d3",
     "imports": [
       "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/",
       "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/",
@@ -44,8 +44,9 @@
     ],
     "source_repo": "https://github.com/edmcouncil/fibo.git"
   },
-  "stale_after": "2026-12-31",
+  "stale_after": "2027-03-31",
   "statistics": {
+    "anonymous_class_blocks": 0,
     "entities_projected": 4,
     "entities_skipped_external": 2,
     "triples": 172

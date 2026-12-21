@@ -8,19 +8,19 @@ tags:
   - "fnd"
   - "organizations"
 sources:
-  - id: "fibo-2026q3"
+  - id: "fibo-master-2026-12-06"
     resource: "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations"
-    title: "FIBO FND Organizations — FormalOrganizations (2026Q3)"
+    title: "FIBO FND Organizations — FormalOrganizations (master-2026-12-06)"
 generated:
   by: "fibo-okf-compiler/0.2.0"
-  at: "2026-11-29T04:07:21Z"
+  at: "2026-12-21T02:32:00Z"
 verified:
   - by: process:owl-consistency-check
-    at: "2026-11-29T04:07:21Z"
+    at: "2026-12-21T02:32:00Z"
 status: stable
-stale_after: "2026-12-31"
-x-fibo-release: "2026Q3"
-x-fibo-release-commit: "2d73435a4419b66b7c9f44cb9763e35fe8ac7890"
+stale_after: "2027-03-31"
+x-fibo-release: "master-2026-12-06"
+x-fibo-release-commit: "33a92cd34285d532c158da97bb42add089f135d3"
 x-fibo-mapping-state: exact
 x-fibo-subclass-of:
   - "https://www.omg.org/spec/Commons/Organizations/MemberBearingOrganization"
@@ -28,6 +28,10 @@ x-fibo-restrictions:
   - "hasEmployee some Employee"
   - "isEmployingParty some Employment"
   - "isPlayedBy some LegalPerson"
+x-fibo-filler-iris:
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employee"
+  - "https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/Employment"
+  - "https://www.omg.org/spec/Commons/Organizations/LegalPerson"
 x-fibo-imports:
   - "https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/"
   - "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/"
@@ -61,4 +65,4 @@ Related concepts in this bundle:
 - [Employee](employee.md)
 - [Employment](employment.md)
 
-Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`); the links above are the human-readable graph.
+Typed relations are also carried in the frontmatter (`x-fibo-subclass-of`, `x-fibo-restrictions`, `x-fibo-filler-iris`); the links above are the human-readable graph.

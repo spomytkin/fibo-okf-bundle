@@ -72,11 +72,11 @@ them in place — upstream changes go through re-copy. The plugin manifests
 | Item | Pin |
 |---|---|
 | OKF spec / upstream skills | v0.3, upstream `open-knowledge-format/open-knowledge-format` commit `527e81a` (`okf-generate` / `okf-consume` 0.1.0) |
-| FIBO release | `2026Q3`, tag `master_2026Q3`, commit `2d73435a4419b66b7c9f44cb9763e35fe8ac7890` |
+| FIBO release | `master-2026-12-06` (master pin, no release tag), commit `33a92cd34285d532c158da97bb42add089f135d3` — same pin as `fibo-all` / `fibo-all-complete` |
 | FIBO source | Module files `FND/Organizations/FormalOrganizations.rdf` + `MetadataFNDOrganizations.rdf` (172 triples) |
 | Compiler | `fibo-okf-compiler/0.2.0` ([converter repo](https://github.com/spomytkin/fibo-okf-converter)) |
 | OKF Runtime (submodule) | `codex/okf-v0.3-consumer` @ `3988729` (PR #7 + PR #8 merged) — move to a v0.3 tag when one exists |
-| `stale_after` | `2026-12-31` — **assumption:** FIBO publishes Production releases at quarter-end, so the next release after 2026Q3 lands at the end of 2026Q4. Re-run the compiler when it ships. |
+| `stale_after` | `2027-03-31` — next quarterly FIBO Production release after the pin. Re-run the compiler when it ships. |
 
 ## The bundle
 
@@ -228,8 +228,10 @@ is the repeatable producer flow:
 
 ```bash
 # in spomytkin/fibo-okf-converter:
-python3 scripts/build_bundle.py --fibo-dir <fibo-at-2026Q3> \
-  --module Organizations --release 2026Q3 --stale-after 2026-12-31 \
+python3 scripts/build_bundle.py --fibo-dir <fibo-at-pin> \
+  --module Organizations --release master-2026-12-06 \
+  --release-commit 33a92cd34285d532c158da97bb42add089f135d3 \
+  --stale-after 2027-03-31 \
   --out bundles/fibo-fnd-organizations \
   --runtime <okf-runtime-checkout> \
   --sync-to <this-repo>/bundles
@@ -244,9 +246,10 @@ regenerate.
 
 ## What is still open
 
-- **Which FIBO release to pin for real.** `2026Q3` is the latest tagged
-  quarterly release available; the next release (2026Q4) will make this
-  bundle stale on 2026-12-31 by design.
+- **Which FIBO release to pin for real.** All three bundles now share
+  the `master-2026-12-06` pin (`33a92cd3`); regenerate all of them on
+  the next quarterly FIBO Production release (`stale_after`
+  2027-03-31).
 - **Converter defaults.** The shipped whole-FIBO variants use
   `--include-ungated` (and `--include-properties` for the complete
   variant); whether those flags become converter defaults is still
