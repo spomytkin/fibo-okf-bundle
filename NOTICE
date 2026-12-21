@@ -6,6 +6,23 @@ The original work in this repository, including the generated bundle content and
 Third-party components
 ----------------------
 
+The generated bundles are compiled from the Financial Industry Business
+Ontology (FIBO), developed and published by the Enterprise Data
+Management Council (EDM Council) and the Object Management Group (OMG):
+
+  https://github.com/edmcouncil/fibo
+
+FIBO is licensed under the MIT License:
+
+  The MIT License (MIT)
+  Copyright (c) 2020 Enterprise Data Management Council
+
+Concept definitions, labels, and other FIBO-derived text in the bundles
+remain FIBO content under that license; each bundle's provenance.json
+records the pinned FIBO source revision it was generated from.
+Synthesized descriptions for unverified concepts are marked as such in
+the concept files and are not FIBO text.
+
 This repository includes the okf-generate 0.1.0 and okf-consume 0.1.0 agent
 skills, developed and published by Google. They are located at
 skills/okf-generate/ and skills/okf-consume/ and were copied verbatim,
