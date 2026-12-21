@@ -113,6 +113,20 @@ FIBO master commit `33a92cd34285` (2026-10-27, pinned as
 | `bundles/fibo-all-complete/` | `--include-ungated --include-properties` | 4,245 (3,037 classes + 1,208 properties under `properties/`) | 3,659 machine-confirmed, 586 unverified, 58 deprecated | You need property domain/range/subproperty/inverse answers, not just classes |
 | *(not shipped)* verified-only | *(defaults, flags off)* | 2,098 classes | all machine-confirmed | You want only gate-passing classes; rebuild it yourself (below) — 940 classes and whole areas (Loan, Borrower, Party, …) are absent |
 
+**What "full" means.** These bundles cover all FIBO classes (3,037 of
+3,038; see below) and, in `fibo-all-complete`, all properties.
+Reference-data individuals (~12,031 named individuals such as currency
+and country codes) are **not** included. They are planned as a separate
+reference-tier companion bundle in
+[spomytkin/fibo-okf](https://github.com/spomytkin/fibo-okf) — the FIBO
+fork that also holds the older OKF 0.2 full conversion (a historical
+artifact, superseded by these v0.3 bundles) — generated from the same
+FIBO pin with the same provenance, so this repository stays the lean
+canonical home. The root `index.md` is a pointer declaring
+`okf_version: "0.3"` for registries; the bundles live under `bundles/`.
+Bundles are regenerated on quarterly FIBO Production releases, with
+`stale_after` bumped and validation re-run in CI.
+
 **Coverage, honestly.** Restrictions render structurally (no opaque
 blank-node IDs), and emission is per class, not per ontology: the
 tiered variants hold 3,037 of FIBO's 3,038 classes — the one missing
